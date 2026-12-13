@@ -74,6 +74,7 @@ export const CATEGORY_LABEL: Record<string, string> = {
 };
 
 export const CLASSIFICATION_LABEL: Record<string, string> = {
+  duplicate_pair_already_refunded: "Giao dịch trùng cặp đã được hoàn trước đó",
   trung_lap_ky_thuat: "Trùng lặp kỹ thuật",
   trung_lap_doi_tac: "Trùng lặp phía đối tác",
   loi_he_thong: "Lỗi hệ thống",
@@ -271,6 +272,9 @@ export const STATE_LABEL_STAFF: Record<string, string> = {
 };
 
 export function staffStateLabel(state: string, classification?: string | null, slaDeadline?: string | null): string {
+  if (state === "EXECUTION_FAILED" && classification === "duplicate_pair_already_refunded") {
+    return "Đã chặn hoàn trùng · cần rà soát";
+  }
   if (
     state === "PENDING_HUMAN_REVIEW" &&
     classification === "nguoi_nhan_tu_choi_hoan_tra" &&

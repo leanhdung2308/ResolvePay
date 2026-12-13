@@ -17,12 +17,10 @@ là nguồn tài trợ của `rollback_ky_thuat` khi khách khiếu nại đúng
 
 from __future__ import annotations
 
-import uuid
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from decimal import Decimal
 from enum import StrEnum
-from typing import Final
 
 from sqlalchemy.orm import Session
 
@@ -34,8 +32,7 @@ from src.services.partner_bank_service import (
     partner_bank_service,
 )
 from src.services.transaction_repository import TransactionRepository
-
-TX_ID_PREFIX: Final = "GD-"
+from src.services.transaction_id import new_transaction_id
 
 
 class TransferOutcome(StrEnum):
@@ -101,10 +98,6 @@ class MoneyMovement:
         return self.rejected_reason is None
 
 
-def _new_tx_id() -> str:
-    return f"{TX_ID_PREFIX}{uuid.uuid4().hex[:10].upper()}"
-
-
 def _reject_reason(source: Account, amount: Decimal) -> str | None:
     if source.status is not AccountStatus.ACTIVE:
         return "ACCOUNT_LOCKED"
@@ -137,7 +130,7 @@ def _record(
         status, money_deducted, debits_source = _OUTCOME_MAP[TransferOutcome.BLOCKED_BEFORE_DEBIT]
 
     transaction = repository.create_transaction(
-        tx_id=_new_tx_id(),
+        tx_id=new_transaction_id(session),
         owner_id=owner_id,
         counterparty_id=counterparty_id,
         status=status,

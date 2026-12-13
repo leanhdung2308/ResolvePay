@@ -204,7 +204,7 @@ def seed_database(bind: Engine = engine) -> dict[str, int]:
                 {
                     "customer_id": "cus_882",
                     "phone_number": "0901234567",
-                    "full_name": "Nguyễn Minh An",
+                    "full_name": "Hoàng Quốc An",
                     "kyc_status": "verified",
                     "created_at": datetime(2026, 1, 1, tzinfo=UTC),
                 },
@@ -218,7 +218,7 @@ def seed_database(bind: Engine = engine) -> dict[str, int]:
                 {
                     "customer_id": "cus_910",
                     "phone_number": "0909999999",
-                    "full_name": "Lê Quốc Bình",
+                    "full_name": "Lê Anh Dũng",
                     "kyc_status": "verified",
                     "created_at": datetime(2026, 1, 1, tzinfo=UTC),
                 },

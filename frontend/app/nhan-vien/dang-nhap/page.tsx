@@ -123,7 +123,7 @@ export default function StaffLoginPage() {
                 cần cả hai người.
               </p>
               <p>
-                Mật khẩu mặc định: <code>vinapay-demo</code>
+                Mật khẩu mặc định: <code>demo</code>
               </p>
             </aside>
           ) : null}

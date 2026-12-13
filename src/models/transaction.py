@@ -76,6 +76,19 @@ class Transaction(Base):
     )
 
 
+class TransactionDisplayCode(Base):
+    """Stable customer-facing code for legacy transaction IDs.
+
+    ``transaction.tx_id`` remains the immutable internal key used by the ledger;
+    this table provides a GD-xxxx code for older rows without changing history.
+    """
+
+    __tablename__ = "transaction_display_code"
+
+    tx_id: Mapped[str] = mapped_column(ForeignKey("transaction.tx_id"), primary_key=True)
+    display_code: Mapped[str] = mapped_column(String(7), unique=True, nullable=False)
+
+
 class Account(Base):
     __tablename__ = "account"
 

@@ -117,6 +117,11 @@ def _row(ticket: Ticket, customer: Customer | None, proposal: Any = None) -> dic
         state_label = "Đã ghi nhận quý khách liên hệ tổng đài. Nhân viên đang tiếp tục xử lý hồ sơ."
     elif ticket.state == TicketState.CLOSED.value and ticket.classification == "khach_hang_khong_lien_he_tong_dai":
         state_label = "Hồ sơ đã đóng do chưa ghi nhận khách hàng liên hệ tổng đài trong 10 ngày."
+    elif (
+        ticket.state == TicketState.EXECUTION_FAILED.value
+        and ticket.classification == "duplicate_pair_already_refunded"
+    ):
+        state_label = "Giao dịch trùng cặp đã được hoàn; hồ sơ đang chờ nhân viên kiểm tra."
     return {
         "ticket_id": ticket.ticket_id,
         "customer_id": ticket.customer_id,

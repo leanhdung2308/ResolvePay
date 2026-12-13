@@ -29,7 +29,7 @@ services:
       DATABASE_SEED_ON_STARTUP: "true"
       APP_ENV: ${APP_ENV:-development}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
-      STAFF_PORTAL_PASSCODE: ${STAFF_PORTAL_PASSCODE:-vinapay-demo}
+      STAFF_PORTAL_PASSCODE: ${STAFF_PORTAL_PASSCODE:-demo}
       # Hai cờ demo của v2. Mặc định bật cho bản chạy local vì không có chúng
       # thì màn Chạy thử (S10) trả 404 và panel bơm lỗi không hiện — mất hai
       # chặng chính của kịch bản demo. Đặt "false" khi chạy thật.

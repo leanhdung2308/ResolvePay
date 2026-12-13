@@ -206,7 +206,7 @@ curl -X GET http://localhost:8000/tickets/TCK-G2-GD-3003 \
 # 4. Nhân viên đăng nhập Cổng kiểm soát (Cấp L3)
 curl -X POST http://localhost:8000/auth/staff/login \
   -H "Content-Type: application/json" \
-  -d '{"staff_id": "nv_103", "passcode": "vinapay-demo"}'
+  -d '{"staff_id": "nv_103", "passcode": "demo"}'
 
 # 5. Nhân viên duyệt đề xuất hoàn tiền (HITL)
 curl -X POST http://localhost:8000/proposals/RP-717A2A/approve \
@@ -257,7 +257,7 @@ make corpus-nlu
 | `DATABASE_URL` | Có | `sqlite:///./data/app.db` | Đường dẫn kết nối CSDL (SQLite cho local, PostgreSQL cho Production) |
 | `APP_ENV` | Không | `development` | Môi trường thực thi: `development`, `test`, `production` |
 | `AUTH_SECRET_KEY` | Ở Prod | `vinapay-secret-key-...` | Khóa bí mật ký mã hóa JWT token session |
-| `STAFF_PORTAL_PASSCODE` | Ở Prod | `vinapay-demo` | Mật khẩu truy cập Cổng nhân viên |
+| `STAFF_PORTAL_PASSCODE` | Ở Prod | `demo` | Mật khẩu truy cập Cổng nhân viên |
 | `MISTRAL_API_KEY` | 1 trong 3 | - | API Key cho Mistral AI (Model chính: Mistral Small 4) |
 | `OPENAI_API_KEY` | Không | - | API Key cho OpenAI (Fallback 1: `gpt-5.6-terra`) |
 | `GEMINI_API_KEY` | Không | - | API Key cho Google Gemini (Fallback 2: `gemini-2.5-flash`) |

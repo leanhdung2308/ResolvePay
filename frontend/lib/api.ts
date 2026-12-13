@@ -50,6 +50,11 @@ const ERROR_MESSAGES: Record<string, string> = {
   TOO_MANY_ATTEMPTS: "Bạn đã nhập sai quá nhiều lần. Vui lòng thử lại sau 30 phút.",
   NOT_OWNER: "Giao dịch này không thuộc tài khoản của bạn.",
   DUPLICATE_TICKET: "Bạn đã có một khiếu nại đang xử lý cho giao dịch này.",
+  ALREADY_REFUNDED: "Giao dịch này đã được hoàn tiền; bạn không thể tạo khiếu nại mới cho cùng giao dịch.",
+  DUPLICATE_PAIR_ALREADY_REFUNDED: "Cặp giao dịch này đã được hoàn tiền trước đó nên hệ thống chặn hoàn lần hai. Để demo lại, hãy tạo khiếu nại bằng một cặp giao dịch chưa được hoàn.",
+  DUPLICATE_PAIR_EVIDENCE_REQUIRED: "Hồ sơ thiếu bằng chứng liên kết giao dịch trùng; vui lòng chuyển nhân viên kiểm tra.",
+  DUPLICATE_PAIR_TRANSACTION_NOT_FOUND: "Không tìm thấy một trong hai giao dịch cần đối chiếu; chưa thể thực thi hoàn tiền.",
+  DUPLICATE_PAIR_NO_LONGER_VALID: "Thông tin cặp giao dịch trùng đã thay đổi hoặc không còn khớp; cần nhân viên kiểm tra lại.",
   OUT_OF_CLAIM_WINDOW: "Giao dịch đã quá thời hạn khiếu nại 60 ngày.",
   INVALID_REASON_CODE: "Lý do khiếu nại không hợp lệ với loại đã chọn.",
   MISSING_REFUND_CONTEXT: "Vui lòng chọn loại đơn vị bán hàng và tình trạng dịch vụ.",
@@ -190,6 +195,7 @@ export async function getRecentTransactions(
 
 export type WalletTransaction = {
   txId: string;
+  displayTxId: string;
   amount: number;
   status: string;
   createdAt: string;
@@ -197,6 +203,9 @@ export type WalletTransaction = {
   merchantId: string | null;
   referenceCode: string | null;
   moneyDeducted: boolean;
+  direction: "incoming" | "outgoing";
+  counterpartyPhone: string | null;
+  canComplain: boolean;
 };
 
 export type RecipientReturnRequest = {
@@ -259,11 +268,17 @@ export async function getWallet(sessionToken: string) {
 }
 
 export async function getWalletTransactions(sessionToken: string): Promise<WalletTransaction[]> {
-  const response = await request<{ transactions: Array<{ tx_id: string; amount: number; status: string; created_at: string; counterparty_id: string | null; merchant_id: string | null; reference_code: string | null; money_deducted: boolean }> }>("/api/v1/wallet/transactions", { headers: bearer(sessionToken) });
+  const response = await request<{ transactions: Array<{
+    tx_id: string; display_tx_id: string; amount: number; status: string; created_at: string;
+    counterparty_id: string | null; merchant_id: string | null; reference_code: string | null;
+    money_deducted: boolean; direction: "incoming" | "outgoing";
+    counterparty_phone: string | null; can_complain: boolean;
+  }> }>("/api/v1/wallet/transactions", { headers: bearer(sessionToken) });
   return response.transactions.map((item) => ({
-    txId: item.tx_id, amount: item.amount, status: item.status, createdAt: item.created_at,
+    txId: item.tx_id, displayTxId: item.display_tx_id, amount: item.amount, status: item.status, createdAt: item.created_at,
     counterpartyId: item.counterparty_id, merchantId: item.merchant_id, referenceCode: item.reference_code,
-    moneyDeducted: item.money_deducted,
+    moneyDeducted: item.money_deducted, direction: item.direction,
+    counterpartyPhone: item.counterparty_phone, canComplain: item.can_complain,
   }));
 }
 

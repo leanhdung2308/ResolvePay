@@ -58,7 +58,7 @@ Toàn bộ biến cấu hình được khai báo trong [`src/config.py`](../../s
 | `APP_PORT` | Không | `8000` | Cổng HTTP lắng nghe của FastAPI backend. |
 | `CORS_ORIGINS` | Không | `http://localhost:3000` | Danh sách origin giao diện được cấp phép, phân tách bằng dấu phẩy. |
 | `AUTH_SECRET_KEY` | **Production** | `p240-demo-auth-session` | Khóa mã hóa ký JWT Session. *(APP_ENV=production mà để mặc định sẽ từ chối khởi động)*. |
-| `STAFF_PORTAL_PASSCODE` | **Production** | `vinapay-demo` | Mật khẩu truy cập cổng kiểm soát nhân viên. *(Bắt buộc đổi ở production)*. |
+| `STAFF_PORTAL_PASSCODE` | **Production** | `demo` | Mật khẩu truy cập cổng kiểm soát nhân viên. *(Bắt buộc đổi ở production)*. |
 | `OPENAI_API_KEY` | Khi dùng LLM | `sk-...` | API Key OpenAI gọi `gpt-4o-mini`. |
 | `MODEL_NAME` | Không | `gpt-4o-mini` | Tên mô hình LLM tương thích OpenAI / LangChain. |
 | `LLM_TEMPERATURE` | Không | `0.7` | Độ sáng tạo của mô hình LLM (0.0 đến 2.0). |
@@ -104,7 +104,7 @@ curl -X GET http://localhost:8000/tickets/TCK-G2-GD-3003 \
 ```bash
 curl -X POST http://localhost:8000/auth/staff/login \
   -H "Content-Type: application/json" \
-  -d '{"staff_id": "nv_103", "passcode": "vinapay-demo"}'
+  -d '{"staff_id": "nv_103", "passcode": "demo"}'
 ```
 
 ### 5. Phê duyệt đề xuất hoàn tiền (Human-In-The-Loop)
