@@ -16,6 +16,7 @@ from src.models.transaction import Account, AccountType, Transaction, Transactio
 from src.models.transfer_intent import TransferIntent, TransferIntentStatus
 from src.services.db import get_db
 from src.services.ledger_service import SUSPENSE_ACCOUNT_ID, post_transfer
+from src.services.transaction_id import new_transaction_id
 
 router = APIRouter(tags=["Payments"])
 SCENARIOS = {"timeout_after_debit", "blocked_before_debit", "double_click", "hold_unreleased", "normal"}
@@ -61,7 +62,7 @@ def create_payment(
         created_at=now,
     )
     if scenario == "blocked_before_debit":
-        tx_id = f"TX-{uuid4().hex[:12].upper()}"
+        tx_id = new_transaction_id(db)
         tx = Transaction(
             tx_id=tx_id,
             owner_id=user_id,
@@ -93,8 +94,9 @@ def create_payment(
     if source.balance < total:
         raise _error("INSUFFICIENT_BALANCE", status.HTTP_422_UNPROCESSABLE_ENTITY)
     txs: list[Transaction] = []
+    reserved_tx_ids: set[str] = set()
     for index in range(count):
-        tx_id = f"TX-{uuid4().hex[:12].upper()}"
+        tx_id = new_transaction_id(db, reserved=reserved_tx_ids)
         ref = (
             request.reference_code if scenario != "hold_unreleased" or index == 0 else f"HOLD-{request.reference_code}"
         )

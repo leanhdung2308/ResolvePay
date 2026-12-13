@@ -16,14 +16,14 @@ class AuthVerifyResponse(BaseModel):
     expires_at: str = Field(..., examples=["2026-08-08T10:15:00Z"])
     #: Tên khách tự xưng hô trên giao diện. Đây là dữ liệu của chính người vừa
     #: xác thực nên không mở rộng phạm vi lộ dữ liệu; để trống khi không tra được.
-    full_name: str | None = Field(default=None, examples=["Nguyễn Minh An"])
+    full_name: str | None = Field(default=None, examples=["Hoàng Quốc An"])
 
 
 class StaffLoginRequest(BaseModel):
     """Request cho POST /auth/staff/login."""
 
     approver_id: str = Field(..., min_length=2, max_length=32, examples=["nv_103"])
-    passcode: str = Field(..., min_length=4, max_length=128, examples=["vinapay-demo"])
+    passcode: str = Field(..., min_length=4, max_length=128, examples=["demo"])
 
 
 class StaffProfile(BaseModel):

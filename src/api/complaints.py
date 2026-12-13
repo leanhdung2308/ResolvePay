@@ -7,12 +7,14 @@ from sqlalchemy.orm import Session
 
 from src.agents.interpreter import get_active_workflow
 from src.models.complaints import ComplaintCreateRequest, ComplaintCreateResponse
+from src.models.recipient_recovery import RecipientRecoveryRequest
 from src.models.ticket import Ticket
-from src.models.transaction import Transaction
+from src.models.transaction import Transaction, TransactionDisplayCode
 from src.services.auth_service import AuthService
 from src.services.db import engine, get_db, init_db, seed_database
 from src.services.intake_schema_service import allowed_reason_codes, required_fields
 from src.services.logging_service import log_activity
+from src.services.ledger_service import has_refund_journal
 from src.services.state_machine import ticket_repo
 from src.services.transaction_repository import TransactionRepository
 
@@ -66,19 +68,49 @@ def create_complaint(
         raise _error("MISSING_REFUND_CONTEXT", status.HTTP_400_BAD_REQUEST)
 
     transaction = db.get(Transaction, request.tx_id)
+    if transaction is None:
+        display_code = db.scalar(
+            select(TransactionDisplayCode).where(TransactionDisplayCode.display_code == request.tx_id)
+        )
+        if display_code is not None:
+            transaction = db.get(Transaction, display_code.tx_id)
     # Do not disclose whether an unknown transaction exists.
     if transaction is None or transaction.owner_id != customer_id:
         raise _error("NOT_OWNER", status.HTTP_403_FORBIDDEN)
+    canonical_tx_id = transaction.tx_id
     created_at = transaction.created_at
     if created_at.tzinfo is None:
         created_at = created_at.replace(tzinfo=UTC)
     if created_at < datetime.now(UTC) - timedelta(days=60):
         raise _error("OUT_OF_CLAIM_WINDOW", status.HTTP_422_UNPROCESSABLE_ENTITY)
 
+    # Sổ cái là nguồn sự thật về việc hoàn tiền. Không nhận hồ sơ mới cho cùng
+    # giao dịch sau khi đã ghi bút toán hoàn, tránh khách mở khiếu nại lặp lại.
+    completed_recipient_return = db.scalar(
+        select(RecipientRecoveryRequest.request_id)
+        .where(
+            RecipientRecoveryRequest.tx_id == transaction.tx_id,
+            RecipientRecoveryRequest.status == "COMPLETED",
+        )
+        .limit(1)
+    )
+    legacy_refund_transaction = db.scalar(
+        select(Transaction.tx_id)
+        .where(
+            Transaction.owner_id == customer_id,
+            Transaction.reference_code == f"REFUND-{transaction.tx_id}",
+            Transaction.status == "SUCCESS",
+            Transaction.money_deducted.is_(False),
+        )
+        .limit(1)
+    )
+    if has_refund_journal(db, transaction.tx_id) or completed_recipient_return or legacy_refund_transaction:
+        raise _error("ALREADY_REFUNDED", status.HTTP_409_CONFLICT)
+
     duplicate = db.scalar(
         select(Ticket.ticket_id).where(
             Ticket.customer_id == customer_id,
-            Ticket.tx_id == request.tx_id,
+            Ticket.tx_id == canonical_tx_id,
             Ticket.category == request.category.value,
             Ticket.state.not_in(("CLOSED", "REJECTED", "EXECUTED")),
         )
@@ -110,7 +142,7 @@ def create_complaint(
     ticket = Ticket(
         ticket_id=f"TCK-{uuid4().hex[:8].upper()}",
         customer_id=customer_id,
-        tx_id=request.tx_id,
+        tx_id=canonical_tx_id,
         category=request.category.value,
         reason_code=request.reason_code,
         form_data=form_data,

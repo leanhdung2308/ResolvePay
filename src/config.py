@@ -5,7 +5,7 @@ from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 DEFAULT_AUTH_SECRET = "p240-demo-auth-session"
-DEFAULT_STAFF_PASSCODE = "vinapay-demo"
+DEFAULT_STAFF_PASSCODE = "demo"
 
 
 class Settings(BaseSettings):

@@ -276,7 +276,7 @@ rules:
         target_state: PROPOSED
         creates_proposal: true
         option: hoan_tien_giao_dich_trung
-        amount_source: duplicate_amount
+        amount_source: amount
         evidence:
           - "matched_tx_{matched_tx_id}"
           - internal_dup_confirmed

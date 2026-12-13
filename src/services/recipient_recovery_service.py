@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import logging
-import secrets
 import uuid
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
@@ -20,6 +19,7 @@ from src.services.db import SessionLocal
 from src.services.customer_notification_service import create_customer_notification
 from src.services.ledger_service import post_transfer
 from src.services.logging_service import log_activity
+from src.services.transaction_id import new_transaction_id
 
 REQUEST_TTL = timedelta(days=7)
 CUSTOMER_CONTACT_WINDOW = timedelta(days=10)
@@ -345,15 +345,7 @@ def respond_to_request(db: Session, request_id: str, recipient_id: str, action: 
     if Decimal(str(recipient_account.balance)) < Decimal(str(request.amount)):
         raise RecipientRecoveryError("RECIPIENT_INSUFFICIENT_BALANCE")
 
-    # Dùng cùng quy ước mã GD-xxxx với giao dịch trong hệ thống.
-    return_tx_id = ""
-    for _ in range(100):
-        candidate = f"GD-{secrets.randbelow(10000):04d}"
-        if db.get(Transaction, candidate) is None:
-            return_tx_id = candidate
-            break
-    if not return_tx_id:
-        raise RecipientRecoveryError("TRANSACTION_ID_EXHAUSTED")
+    return_tx_id = new_transaction_id(db)
     returned = Transaction(
         tx_id=return_tx_id,
         owner_id=recipient_id,

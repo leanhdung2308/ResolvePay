@@ -42,8 +42,10 @@ from src.services.ledger_service import (
     has_refund_journal,
     post_refund,
 )
+from src.services.transaction_id import new_transaction_id
 from src.services.logging_service import get_activity_logs, log_activity
 from src.services.state_machine import is_valid_transition, ticket_repo, transition_state
+from src.services.transaction_repository import DEFAULT_DUPLICATE_WINDOW
 
 logger = logging.getLogger(__name__)
 
@@ -114,6 +116,62 @@ idempotency_records_table = Table(
 
 def _enum_value(value: object) -> str:
     return value.value if hasattr(value, "value") else str(value)
+
+
+def _duplicate_pair_ids(proposal: RefundProposal) -> tuple[str, str] | None:
+    """Return the complained transaction and its matched duplicate for C1 proposals."""
+    if proposal.option != "hoan_tien_giao_dich_trung" or proposal.clause_code != "SOP-DUP-INTERNAL":
+        return None
+
+    tx_id = str((proposal.txn_snapshot or {}).get("transaction_id") or "")
+    matched_ids = [
+        evidence.removeprefix("matched_tx_")
+        for evidence in proposal.evidence
+        if isinstance(evidence, str) and evidence.startswith("matched_tx_")
+    ]
+    if not tx_id or len(matched_ids) != 1 or not matched_ids[0] or matched_ids[0] == tx_id:
+        raise HTTPException(status_code=409, detail="DUPLICATE_PAIR_EVIDENCE_REQUIRED")
+    return tx_id, matched_ids[0]
+
+
+def _lock_and_validate_duplicate_pair(
+    db_session,
+    proposal: RefundProposal,
+) -> tuple[Transaction, Transaction] | None:
+    """Lock both source rows in deterministic order and validate the C1 match."""
+    pair_ids = _duplicate_pair_ids(proposal)
+    if pair_ids is None:
+        return None
+
+    rows = list(
+        db_session.scalars(
+            select(Transaction)
+            .where(Transaction.tx_id.in_(pair_ids))
+            .order_by(Transaction.tx_id)
+            .with_for_update()
+        ).all()
+    )
+    by_id = {row.tx_id: row for row in rows}
+    complained, matched = by_id.get(pair_ids[0]), by_id.get(pair_ids[1])
+    if complained is None or matched is None:
+        raise HTTPException(status_code=409, detail="DUPLICATE_PAIR_TRANSACTION_NOT_FOUND")
+
+    gap = abs((complained.created_at - matched.created_at).total_seconds())
+    valid_match = (
+        complained.owner_id == matched.owner_id
+        and complained.reference_code is not None
+        and complained.reference_code == matched.reference_code
+        and complained.merchant_id == matched.merchant_id
+        and Decimal(str(complained.amount)) == Decimal(str(matched.amount))
+        and gap <= DEFAULT_DUPLICATE_WINDOW.total_seconds()
+        and _enum_value(complained.status) == "SUCCESS"
+        and _enum_value(matched.status) == "SUCCESS"
+        and complained.money_deducted is True
+        and matched.money_deducted is True
+    )
+    if not valid_match:
+        raise HTTPException(status_code=409, detail="DUPLICATE_PAIR_NO_LONGER_VALID")
+    return complained, matched
 
 
 def _init_persistence_tables() -> None:
@@ -430,6 +488,13 @@ def approve_proposal(
         if proposal.created_by != "AI_AGENT" and proposal.created_by == approver_id:
             raise HTTPException(status_code=403, detail="CANNOT_APPROVE_OWN_PROPOSAL")
 
+        duplicate_pair = _duplicate_pair_ids(proposal)
+        if duplicate_pair is not None:
+            with SessionLocal() as db_session:
+                _lock_and_validate_duplicate_pair(db_session, proposal)
+                if any(has_refund_journal(db_session, tx_id) for tx_id in duplicate_pair):
+                    raise HTTPException(status_code=409, detail="DUPLICATE_PAIR_ALREADY_REFUNDED")
+
         approval_id = f"AP-{uuid.uuid4().hex[:6].upper()}"
 
         if recommended_tier == ApprovalTier.L4.value:
@@ -728,7 +793,7 @@ def execute_proposal(proposal_id: str, idempotency_key: str) -> ExecuteProposalR
             _save_proposal_to_db(proposal)
             raise HTTPException(status_code=409, detail="EXECUTION_FAILED_MAX_RETRIES_EXCEEDED")
 
-        refund_tx_id = f"TXN-REFUND-{uuid.uuid4().hex[:8].upper()}"
+        refund_tx_id = ""
 
         try:
             if proposal.status != ProposalStatus.APPROVED:
@@ -755,8 +820,22 @@ def execute_proposal(proposal_id: str, idempotency_key: str) -> ExecuteProposalR
             }
             if not required_snapshot_fields.issubset(snapshot):
                 raise HTTPException(status_code=409, detail="TXN_SNAPSHOT_REQUIRED")
+            # A transaction's original status alone does not decide whether a
+            # refund is valid. A technical rollback is specifically for money
+            # that was debited even though the transfer failed or the partner
+            # confirmed it did not complete. Other refund types still require
+            # a successful source transaction.
+            rollback_status_by_clause = {
+                "SOP-ROLLBACK-TREO": {"FAILED"},
+                "SOP-PARTNER-FAILED": {"PROCESSING"},
+            }
+            if proposal.option == "rollback_ky_thuat":
+                allowed_statuses = rollback_status_by_clause.get(proposal.clause_code, set())
+            else:
+                allowed_statuses = {"SUCCESS"}
+
             if (
-                snapshot.get("status") != "SUCCESS"
+                snapshot.get("status") not in allowed_statuses
                 or snapshot.get("money_deducted") is not True
                 or snapshot.get("amount", 0) <= 0
             ):
@@ -770,7 +849,15 @@ def execute_proposal(proposal_id: str, idempotency_key: str) -> ExecuteProposalR
             tx_id = str(snapshot["transaction_id"])
             db_session = SessionLocal()
             try:
-                real_tx = db_session.scalar(select(Transaction).where(Transaction.tx_id == tx_id))
+                refund_tx_id = new_transaction_id(db_session)
+                duplicate_pair = _duplicate_pair_ids(proposal)
+                locked_pair = _lock_and_validate_duplicate_pair(db_session, proposal)
+                if locked_pair is not None:
+                    real_tx = locked_pair[0]
+                else:
+                    real_tx = db_session.scalar(
+                        select(Transaction).where(Transaction.tx_id == tx_id).with_for_update()
+                    )
                 if not real_tx:
                     raise HTTPException(status_code=409, detail="TXN_NOT_FOUND_AT_EXECUTION")
                 if customer_id and real_tx.owner_id != customer_id:
@@ -807,8 +894,10 @@ def execute_proposal(proposal_id: str, idempotency_key: str) -> ExecuteProposalR
 
                 # Precondition #3 kiểm bằng sổ, không chỉ bằng `idempotency_key`:
                 # khóa mất đi khi tiến trình khởi động lại, còn sổ thì không.
-                if has_refund_journal(db_session, tx_id):
-                    raise HTTPException(status_code=409, detail="ALREADY_REFUNDED")
+                refund_check_ids = duplicate_pair or (tx_id,)
+                if any(has_refund_journal(db_session, refund_tx_id) for refund_tx_id in refund_check_ids):
+                    detail = "DUPLICATE_PAIR_ALREADY_REFUNDED" if duplicate_pair else "ALREADY_REFUNDED"
+                    raise HTTPException(status_code=409, detail=detail)
 
                 target = db_session.scalar(
                     select(Account).where(Account.customer_id == real_tx.owner_id, Account.type == AccountType.PERSONAL)
@@ -899,8 +988,51 @@ def execute_proposal(proposal_id: str, idempotency_key: str) -> ExecuteProposalR
             return response
 
         except HTTPException as exc:
-            # Tăng số lần thử lỗi nếu gặp lỗi thực thi 409
-            if exc.status_code == 409 and exc.detail not in ["NOT_APPROVED", "NOT_APPROVED_DUAL_REQUIRED"]:
+            if exc.status_code == 409 and exc.detail == "DUPLICATE_PAIR_ALREADY_REFUNDED":
+                # A concurrent approval may pass the earlier approval-time
+                # check. The pair-row lock and ledger check above still make
+                # the payout single-use; expose that controlled block instead
+                # of leaving the second proposal looking approved and payable.
+                proposal.status = ProposalStatus.EXECUTION_FAILED
+                _save_proposal_to_db(proposal)
+                blocked_ticket = ticket_repo.get_ticket(proposal.ticket_id)
+                if blocked_ticket is not None:
+                    if blocked_ticket.get("state") == TicketState.APPROVED.value:
+                        blocked_ticket.update(
+                            transition_state(
+                                blocked_ticket,
+                                TicketState.EXECUTING,
+                                actor="SYSTEM",
+                                reason="Kiểm tra chống hoàn trùng trước khi ghi sổ",
+                            )
+                        )
+                    if blocked_ticket.get("state") == TicketState.EXECUTING.value:
+                        blocked_ticket.update(
+                            transition_state(
+                                blocked_ticket,
+                                TicketState.EXECUTION_FAILED,
+                                actor="SYSTEM",
+                                reason="Giao dịch trong cặp trùng đã được hoàn trước đó; chặn khoản hoàn thứ hai",
+                            )
+                        )
+                    blocked_ticket["classification"] = "duplicate_pair_already_refunded"
+                    blocked_ticket["response_message"] = (
+                        "Một giao dịch trong cặp trùng đã được hoàn trước đó. Hệ thống không tạo thêm khoản hoàn; "
+                        "hồ sơ được chuyển nhân viên kiểm tra."
+                    )
+                    ticket_repo.save_ticket(proposal.ticket_id, blocked_ticket)
+                try:
+                    log_activity(
+                        action="duplicate_refund_blocked",
+                        ticket_id=proposal.ticket_id,
+                        actor="SYSTEM",
+                        input_data={"proposal_id": proposal_id},
+                        output_summary="Chặn hoàn lần hai cho cùng cặp giao dịch trùng",
+                    )
+                except Exception:
+                    logger.exception("Could not log duplicate refund block for proposal %s", proposal_id)
+            elif exc.status_code == 409 and exc.detail not in ["NOT_APPROVED", "NOT_APPROVED_DUAL_REQUIRED"]:
+                # Tăng số lần thử lỗi nếu gặp lỗi thực thi 409
                 _execution_failed_counts[proposal_id] = current_retries + 1
                 if _execution_failed_counts[proposal_id] >= 3:
                     proposal.status = ProposalStatus.EXECUTION_FAILED

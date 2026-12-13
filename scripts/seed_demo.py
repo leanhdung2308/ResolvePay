@@ -30,7 +30,7 @@ APPROVER_BY_TIER: dict[str, list[str]] = {
     "L3": ["nv_103"],
     "L4": ["nv_104", "nv_105"],
 }
-STAFF_PASSCODE = os.getenv("STAFF_PORTAL_PASSCODE", "vinapay-demo")
+STAFF_PASSCODE = os.getenv("STAFF_PORTAL_PASSCODE", "demo")
 
 # Mỗi kịch bản nhắm tới một nhánh khác nhau của ma trận workflow, để giao diện
 # có đủ trạng thái mà demo. Kết quả cuối do engine quyết định, không ép cứng.

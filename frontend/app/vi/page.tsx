@@ -19,30 +19,33 @@ const STATUS_LABEL: Record<string, { label: string; tone: "success" | "warning" 
 };
 
 function describe(tx: WalletTransaction): string {
+  if (tx.referenceCode?.startsWith("REFUND-")) return `Hoàn tiền ${tx.referenceCode}`;
+  if (tx.direction === "incoming") return "Nhận tiền";
   if (tx.merchantId) return `Thanh toán ${tx.referenceCode ?? "đơn hàng"}`;
-  if (tx.counterpartyId) return "Chuyển tiền tới người nhận";
+  if (tx.counterpartyId) return "Chuyển tiền";
   return "Chuyển tới ví liên kết";
 }
 
 export default function WalletPage() {
   const router = useRouter();
 
-  const load = useCallback(async (): Promise<{ balance: number; transactions: WalletTransaction[] }> => {
+  const load = useCallback(async (): Promise<{ balance: number; transactions: WalletTransaction[]; phoneNumber: string }> => {
     const session = customerSession.read();
     if (!session) {
       router.replace("/xac-thuc");
-      return { balance: 0, transactions: [] };
+      return { balance: 0, transactions: [], phoneNumber: "" };
     }
     const [wallet, transactions] = await Promise.all([
       getWallet(session.sessionToken),
       getWalletTransactions(session.sessionToken),
     ]);
-    return { balance: wallet.balance, transactions };
+    return { balance: wallet.balance, transactions, phoneNumber: session.phoneNumber };
   }, [router]);
 
   const { data, error, loading, reload } = useAsyncData(load);
   const balance = data?.balance ?? null;
   const transactions = data?.transactions ?? [];
+  const phoneNumber = data?.phoneNumber ?? "";
 
   return (
     <CustomerShell>
@@ -59,6 +62,7 @@ export default function WalletPage() {
           <div className="hero-panel wallet-balance">
             <small>Số dư khả dụng</small>
             <h2>{balance === null ? "…" : formatMoney(balance)}</h2>
+            {phoneNumber ? <small>Số điện thoại chủ ví: {phoneNumber}</small> : null}
           </div>
         </div>
 
@@ -82,26 +86,30 @@ export default function WalletPage() {
             <div className="transaction-list">
               {transactions.map((tx) => {
                 const status = STATUS_LABEL[tx.status] ?? { label: tx.status, tone: "neutral" as const };
+                const isIncoming = tx.direction === "incoming";
                 return (
                   <article className="transaction-row" key={tx.txId}>
                     <span className="transaction-main">
                       <strong>{describe(tx)}</strong>
                       <small>{new Date(tx.createdAt).toLocaleString("vi-VN")}</small>
                       <small>
-                        {tx.txId} · <Badge tone={status.tone}>{status.label}</Badge>
-                        {tx.moneyDeducted ? null : " · chưa trừ tiền"}
+                        {tx.displayTxId} · <Badge tone={status.tone}>{status.label}</Badge>
+                        {tx.direction === "outgoing" && !tx.moneyDeducted ? " · chưa trừ tiền" : null}
+                        {tx.counterpartyPhone ? ` · SĐT đối ứng: ${tx.counterpartyPhone}` : null}
                       </small>
                     </span>
-                    <strong className="transaction-amount">
-                      {tx.moneyDeducted ? "-" : ""}
+                    <strong className={`transaction-amount${isIncoming ? " transaction-amount-incoming" : ""}`}>
+                      {tx.moneyDeducted ? "−" : isIncoming ? "+" : ""}
                       {formatMoney(tx.amount)}
                     </strong>
-                    <Button
-                      variant="ghost"
-                      onClick={() => router.push(`/khieu-nai?tx_id=${encodeURIComponent(tx.txId)}`)}
-                    >
-                      Khiếu nại giao dịch này
-                    </Button>
+                    {tx.canComplain ? (
+                      <Button
+                        variant="ghost"
+                        onClick={() => router.push(`/khieu-nai?tx_id=${encodeURIComponent(tx.txId)}`)}
+                      >
+                        Khiếu nại giao dịch này
+                      </Button>
+                    ) : <span />}
                   </article>
                 );
               })}

@@ -17,6 +17,7 @@ from src.models.transfer_intent import TransferIntent, TransferIntentStatus
 from src.services.db import get_db
 from src.services.ledger_service import SUSPENSE_ACCOUNT_ID, post_transfer
 from src.services.partner_bank_service import partner_bank_service
+from src.services.transaction_id import new_transaction_id
 
 router = APIRouter(tags=["Transfers"])
 
@@ -84,7 +85,7 @@ def create_transfer(
         raise _error("INVALID_RECIPIENT", status.HTTP_422_UNPROCESSABLE_ENTITY)
 
     now = datetime.now(UTC)
-    tx_id = f"TX-{uuid4().hex[:12].upper()}"
+    tx_id = new_transaction_id(db)
     intent = TransferIntent(
         intent_id=f"TI-{uuid4().hex[:12].upper()}",
         owner_id=user_id,

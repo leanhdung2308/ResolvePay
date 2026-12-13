@@ -558,6 +558,7 @@ a { color: var(--primary-dark); }
 .transaction-main small { color: var(--muted); font-size: 0.78rem; }
 .transaction-status { font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
 .transaction-amount { font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 1rem; }
+.transaction-amount-incoming { color: var(--success); }
 
 .review-strip {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-bottom: 22px;

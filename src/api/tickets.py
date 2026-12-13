@@ -404,6 +404,14 @@ async def get_ticket_detail(
             "Hồ sơ đã đóng do hệ thống không ghi nhận bạn liên hệ tổng đài trong 10 ngày. "
             "Đây không phải kết luận rằng khiếu nại không có căn cứ; vui lòng gọi tổng đài nếu cần hỗ trợ."
         )
+    elif (
+        state == TicketState.EXECUTION_FAILED.value
+        and ticket.get("classification") == "duplicate_pair_already_refunded"
+    ):
+        state_label = (
+            "Một giao dịch trong cặp trùng đã được hoàn trước đó. Hệ thống không hoàn thêm lần nữa; "
+            "hồ sơ đang được nhân viên kiểm tra."
+        )
     elif state == TicketState.NO_ACTION_NEEDED.value:
         state_label = citation_customer or "Yêu cầu đã được xử lý theo quy định chính sách."
     else:

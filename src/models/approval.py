@@ -105,7 +105,7 @@ class ExecuteProposalResponse(BaseModel):
     proposal_id: str = Field(..., examples=["RP-000123"])
     ticket_id: str = Field(..., examples=["TCK-000456"])
     status: ProposalStatus = Field(...)
-    refund_transaction_id: str | None = Field(default=None, examples=["TXN-REFUND-999"])
+    refund_transaction_id: str | None = Field(default=None, examples=["GD-1234"])
     executed_at: str | None = Field(default=None)
     message: str = Field(..., examples=["Hoàn tiền thành công"])
 

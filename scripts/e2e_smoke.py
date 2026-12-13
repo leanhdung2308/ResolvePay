@@ -21,7 +21,7 @@ import urllib.request
 DEMO_OTP = "482910"
 DEMO_PHONE = "0901234567"
 DEMO_TX = "GD-3003"
-STAFF_PASSCODE = os.getenv("STAFF_PORTAL_PASSCODE", "vinapay-demo")
+STAFF_PASSCODE = os.getenv("STAFF_PORTAL_PASSCODE", "demo")
 AUDIT_STAFF_ID = "nv_104"
 
 # Cấp duyệt của một hồ sơ không cố định: quy tắc tần suất khiếu nại có thể nâng
