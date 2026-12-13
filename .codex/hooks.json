@@ -1,0 +1,16 @@
+{
+  "description": "AI20K prompt logging hook for Codex",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash scripts/_pyrun.sh scripts/log_hook.py --tool=codex >/dev/null",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

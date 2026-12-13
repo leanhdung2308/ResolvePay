@@ -1,0 +1,199 @@
+{"kind":"deck","id":"pr/hwb87b","name":"Deck"}
+{"kind":"layout","layoutId":"410ecfa4-ca1a-4231-93c2-cbfa53997a9d","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"598642b1-06f9-47e6-be3e-848e82d596f2","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/3b51av","slide":1,"title":"HỒ SƠ ĐỀ XUẤT NGHIÊN CỨU","textShapes":5}
+{"kind":"shape","id":"sh/exwnmlkv","slide":1,"bbox":[0,0,18,720]}
+{"kind":"shape","id":"sh/1kn6x0j6","slide":1,"bbox":[82,104,8,126]}
+{"kind":"textbox","id":"sh/gzepov2l","slide":1,"text":"HỒ SƠ ĐỀ XUẤT NGHIÊN CỨU","textPreview":"HỒ SƠ ĐỀ XUẤT NGHIÊN CỨU","textChars":24,"textLines":1,"bbox":[120,92,980,35]}
+{"kind":"textbox","id":"sh/rulorq14","slide":1,"text":"AI hỗ trợ xử lý\nkhiếu nại giao dịch\nvới kiểm soát của con người","textPreview":"AI hỗ trợ xử lý | khiếu nại giao dịch | với kiểm soát của con người","textChars":63,"textLines":3,"bbox":[120,160,1000,210]}
+{"kind":"textbox","id":"sh/6tcnilkj","slide":1,"text":"Trường hợp minh họa: hệ thống VinaPay","textPreview":"Trường hợp minh họa: hệ thống VinaPay","textChars":37,"textLines":1,"bbox":[120,398,930,42]}
+{"kind":"textbox","id":"sh/tw36tgja","slide":1,"text":"Đề cương  •  Tổng quan tài liệu  •  Phương pháp thực hiện","textPreview":"Đề cương  •  Tổng quan tài liệu  •  Phương pháp thực hiện","textChars":57,"textLines":1,"bbox":[120,490,950,34]}
+{"kind":"textbox","id":"sh/svu5kv2p","slide":1,"text":"Bản nháp để trao đổi và xin duyệt","textPreview":"Bản nháp để trao đổi và xin duyệt","textChars":33,"textLines":1,"bbox":[120,620,850,25]}
+{"kind":"notes","id":"nt/3b51av","slide":1,"text":"Tài liệu tổng hợp từ repo VinaPay. Đây là đề xuất nghiên cứu để xin ý kiến giảng viên, không phải đề cương đã được phê duyệt."}
+{"kind":"slide","id":"sl/k1kbw0","slide":2,"title":"Bài toán và định hướng dự án","textShapes":8}
+{"kind":"shape","id":"sh/47axw3i9","slide":2,"bbox":[0,0,1280,12]}
+{"kind":"textbox","id":"sh/j61w3y14","slide":2,"text":"Bài toán và định hướng dự án","textPreview":"Bài toán và định hướng dự án","textChars":28,"textLines":1,"bbox":[70,42,1135,58]}
+{"kind":"shape","id":"sh/i5sfut0j","slide":2,"bbox":[70,112,60,4]}
+{"kind":"textbox","id":"sh/tw3y98j6","slide":2,"text":"VINAPAY  /  ĐỀ XUẤT NGHIÊN CỨU                         02 / 10","textPreview":"VINAPAY  /  ĐỀ XUẤT NGHIÊN CỨU                         02 / 10","textChars":62,"textLines":1,"bbox":[70,680,1140,20]}
+{"kind":"textbox","id":"sh/svax03il","slide":2,"text":"Khiếu nại cần phối hợp dữ liệu giao dịch, chính sách, quyền hạn và phản hồi khách hàng.","textPreview":"Khiếu nại cần phối hợp dữ liệu giao dịch, chính sách, quyền hạn và phản hồi khách hàng.","textChars":87,"textLines":1,"bbox":[70,145,1090,70]}
+{"kind":"shape","id":"sh/ra1w7y10","slide":2,"bbox":[70,240,5,280]}
+{"kind":"textbox","id":"sh/69sfyd0f","slide":2,"text":"MỤC TIÊU","textPreview":"MỤC TIÊU","textChars":8,"textLines":1,"bbox":[100,248,250,30]}
+{"kind":"textbox","id":"sh/90zexojm","slide":2,"text":"Xây dựng bản demo hỗ trợ tiếp nhận, điều tra và điều phối xử lý khiếu nại ví điện tử.","textPreview":"Xây dựng bản demo hỗ trợ tiếp nhận, điều tra và điều phối xử lý khiếu nại ví điện tử.","textChars":85,"textLines":1,"bbox":[100,286,460,114]}
+{"kind":"textbox","id":"sh/8zqxoji1","slide":2,"text":"NGUYÊN TẮC THIẾT KẾ","textPreview":"NGUYÊN TẮC THIẾT KẾ","textChars":19,"textLines":1,"bbox":[660,248,400,30]}
+{"kind":"textbox","id":"sh/65kju9sn","slide":2,"text":"Dữ liệu do service cung cấp\nAI chỉ gợi ý / tra cứu\nNhân viên duyệt hành động tài chính","textPreview":"Dữ liệu do service cung cấp | AI chỉ gợi ý / tra cứu | Nhân viên duyệt hành động tài chính","textChars":86,"textLines":3,"bbox":[660,286,470,145]}
+{"kind":"shape","id":"sh/r6t0net8","slide":2,"bbox":[100,472,1030,66]}
+{"kind":"textbox","id":"sh/s721wjat","slide":2,"text":"Phạm vi là bản demo; chưa kết nối ngân hàng hoặc đường thanh toán thật.","textPreview":"Phạm vi là bản demo; chưa kết nối ngân hàng hoặc đường thanh toán thật.","textChars":71,"textLines":1,"bbox":[125,480,980,50]}
+{"kind":"notes","id":"nt/k1kbw0","slide":2,"text":"Nguồn: docs/01-nen-tang/01-pham-vi-va-moc-phat-trien.md; docs/01-nen-tang/02-kien-truc-va-quyet-dinh.md."}
+{"kind":"slide","id":"sl/vhuvfv","slide":3,"title":"Phạm vi sản phẩm VinaPay","textShapes":12}
+{"kind":"shape","id":"sh/pc3u54by","slide":3,"bbox":[0,0,1280,12]}
+{"kind":"textbox","id":"sh/29sbapc7","slide":3,"text":"Phạm vi sản phẩm VinaPay","textPreview":"Phạm vi sản phẩm VinaPay","textChars":24,"textLines":1,"bbox":[70,42,1135,58]}
+{"kind":"shape","id":"sh/3alc3uts","slide":3,"bbox":[70,112,60,4]}
+{"kind":"textbox","id":"sh/cfudgzu9","slide":3,"text":"VINAPAY  /  ĐỀ XUẤT NGHIÊN CỨU                         03 / 10","textPreview":"VINAPAY  /  ĐỀ XUẤT NGHIÊN CỨU                         03 / 10","textChars":62,"textLines":1,"bbox":[70,680,1140,20]}
+{"kind":"textbox","id":"sh/dg3u94bu","slide":3,"text":"v1","textPreview":"v1","textChars":2,"textLines":1,"bbox":[90,170,100,58]}
+{"kind":"shape","id":"sh/qdcve9cj","slide":3,"bbox":[90,238,270,3]}
+{"kind":"textbox","id":"sh/relc7et4","slide":3,"text":"NỀN TẢNG","textPreview":"NỀN TẢNG","textChars":8,"textLines":1,"bbox":[90,255,300,30]}
+{"kind":"textbox","id":"sh/03edkjul","slide":3,"text":"Form khiếu nại\nĐiều tra theo rule\nDuyệt nhiều cấp\nAudit trail","textPreview":"Form khiếu nại | Điều tra theo rule | Duyệt nhiều cấp | Audit trail","textChars":61,"textLines":4,"bbox":[90,303,300,154]}
+{"kind":"textbox","id":"sh/14nudob6","slide":3,"text":"v2","textPreview":"v2","textChars":2,"textLines":1,"bbox":[465,170,100,58]}
+{"kind":"shape","id":"sh/9kfixczq","slide":3,"bbox":[465,238,270,3]}
+{"kind":"textbox","id":"sh/8jmh47y5","slide":3,"text":"MỞ RỘNG","textPreview":"MỞ RỘNG","textChars":7,"textLines":1,"bbox":[465,255,300,30]}
+{"kind":"textbox","id":"sh/nidgv2hk","slide":3,"text":"P2P / merchant\nSổ kép\nWorkflow có version\nMô phỏng lỗi","textPreview":"P2P / merchant | Sổ kép | Workflow có version | Mô phỏng lỗi","textChars":54,"textLines":4,"bbox":[465,303,300,154]}
+{"kind":"textbox","id":"sh/mh4z2xgz","slide":3,"text":"v3","textPreview":"v3","textChars":2,"textLines":1,"bbox":[840,170,100,58]}
+{"kind":"shape","id":"sh/h8fi1czm","slide":3,"bbox":[840,238,270,3]}
+{"kind":"textbox","id":"sh/w76h87y1","slide":3,"text":"HIỆN HÀNH","textPreview":"HIỆN HÀNH","textChars":9,"textLines":1,"bbox":[840,255,300,30]}
+{"kind":"textbox","id":"sh/vmx0zmhg","slide":3,"text":"Hội thoại và NLU\nPolicy RAG\nHồ sơ hội thoại\nTrợ lý AI tách nhiệm vụ","textPreview":"Hội thoại và NLU | Policy RAG | Hồ sơ hội thoại | Trợ lý AI tách nhiệm vụ","textChars":67,"textLines":4,"bbox":[840,303,300,154]}
+{"kind":"textbox","id":"sh/uloz6hgb","slide":3,"text":"Ngoài phạm vi hiện tại: OCR • kết nối rail ngân hàng thật • sinh workflow bằng ngôn ngữ tự nhiên","textPreview":"Ngoài phạm vi hiện tại: OCR • kết nối rail ngân hàng thật • sinh workflow bằng ngôn ngữ tự nhiên","textChars":96,"textLines":1,"bbox":[90,540,1080,52]}
+{"kind":"notes","id":"nt/vhuvfv","slide":3,"text":"Nguồn: docs/01-nen-tang/01-pham-vi-va-moc-phat-trien.md. v1-v3 là các phiên bản sản phẩm, khác với ba giai đoạn nghiên cứu trong bài trình bày."}
+{"kind":"slide","id":"sl/umkgxy","slide":4,"title":"Tổng quan tài liệu theo chủ đề","textShapes":15}
+{"kind":"shape","id":"sh/jux8ve98","slide":4,"bbox":[0,0,1280,12]}
+{"kind":"textbox","id":"sh/kv694jqt","slide":4,"text":"Tổng quan tài liệu theo chủ đề","textPreview":"Tổng quan tài liệu theo chủ đề","textChars":30,"textLines":1,"bbox":[70,42,1135,58]}
+{"kind":"shape","id":"sh/5wfqxore","slide":4,"bbox":[70,112,60,4]}
+{"kind":"textbox","id":"sh/a547y98r","slide":4,"text":"VINAPAY  /  ĐỀ XUẤT NGHIÊN CỨU                         04 / 10","textPreview":"VINAPAY  /  ĐỀ XUẤT NGHIÊN CỨU                         04 / 10","textChars":62,"textLines":1,"bbox":[70,680,1140,20]}
+{"kind":"shape","id":"sh/v6d8re9c","slide":4,"bbox":[70,155,1140,100]}
+{"kind":"textbox","id":"sh/w7mp0zqh","slide":4,"text":"RAG / QA dựa trên nguồn","textPreview":"RAG / QA dựa trên nguồn","textChars":23,"textLines":1,"bbox":[90,167,250,34]}
+{"kind":"textbox","id":"sh/xsfqt4r2","slide":4,"text":"Truy hồi tri thức ngoài mô hình để hỗ trợ câu trả lời có căn cứ.","textPreview":"Truy hồi tri thức ngoài mô hình để hỗ trợ câu trả lời có căn cứ.","textChars":64,"textLines":1,"bbox":[370,162,390,77]}
+{"kind":"textbox","id":"sh/u18rat8v","slide":4,"text":"VinaPay: hybrid retrieval + citation từ policy docs.","textPreview":"VinaPay: hybrid retrieval + citation từ policy docs.","textChars":52,"textLines":1,"bbox":[790,162,390,77]}
+{"kind":"textbox","id":"sh/f2h83y9g","slide":4,"text":"Quản trị rủi ro AI","textPreview":"Quản trị rủi ro AI","textChars":18,"textLines":1,"bbox":[90,271,250,34]}
+{"kind":"textbox","id":"sh/nitgve10","slide":4,"text":"Govern, Map, Measure, Manage rủi ro theo bối cảnh sử dụng.","textPreview":"Govern, Map, Measure, Manage rủi ro theo bối cảnh sử dụng.","textChars":58,"textLines":1,"bbox":[370,266,390,77]}
+{"kind":"textbox","id":"sh/mhkf290f","slide":4,"text":"VinaPay: giới hạn vai trò LLM, đo và ghi nhận rủi ro.","textPreview":"VinaPay: giới hạn vai trò LLM, đo và ghi nhận rủi ro.","textChars":53,"textLines":1,"bbox":[790,266,390,77]}
+{"kind":"shape","id":"sh/94byxoj6","slide":4,"bbox":[70,363,1140,100]}
+{"kind":"textbox","id":"sh/o32x4jil","slide":4,"text":"Human-in-the-loop","textPreview":"Human-in-the-loop","textChars":17,"textLines":1,"bbox":[90,375,250,34]}
+{"kind":"textbox","id":"sh/v6dgze1w","slide":4,"text":"Dừng luồng để người có thẩm quyền xem xét trước khi tiếp tục.","textPreview":"Dừng luồng để người có thẩm quyền xem xét trước khi tiếp tục.","textChars":61,"textLines":1,"bbox":[370,370,390,77]}
+{"kind":"textbox","id":"sh/a5kf6t0r","slide":4,"text":"VinaPay: proposal tài chính phải chờ phê duyệt.","textPreview":"VinaPay: proposal tài chính phải chờ phê duyệt.","textChars":47,"textLines":1,"bbox":[790,370,390,77]}
+{"kind":"textbox","id":"sh/x8vy1oz2","slide":4,"text":"Kiểm thử phần mềm","textPreview":"Kiểm thử phần mềm","textChars":17,"textLines":1,"bbox":[90,479,250,34]}
+{"kind":"textbox","id":"sh/w7mx8jih","slide":4,"text":"Kiểm bất biến, phân quyền, API, UI và E2E.","textPreview":"Kiểm bất biến, phân quyền, API, UI và E2E.","textChars":42,"textLines":1,"bbox":[370,474,390,77]}
+{"kind":"textbox","id":"sh/jadg3yh8","slide":4,"text":"VinaPay: kiểm thử không-owner, vượt cấp, chưa duyệt, lỗi RAG.","textPreview":"VinaPay: kiểm thử không-owner, vượt cấp, chưa duyệt, lỗi RAG.","textChars":61,"textLines":1,"bbox":[790,474,390,77]}
+{"kind":"textbox","id":"sh/i94zat0n","slide":4,"text":"Nguồn nền tảng: Lewis et al. (2020) • NIST AI RMF 1.0 • LangGraph HITL docs","textPreview":"Nguồn nền tảng: Lewis et al. (2020) • NIST AI RMF 1.0 • LangGraph HITL docs","textChars":75,"textLines":1,"bbox":[75,590,1125,35]}
+{"kind":"notes","id":"nt/umkgxy","slide":4,"text":"Nguồn học thuật/kỹ thuật: Lewis et al. (2020), https://arxiv.org/abs/2005.11401; NIST AI RMF 1.0, https://doi.org/10.6028/NIST.AI.100-1; LangGraph human-in-the-loop docs, https://langchain-ai.github.io/langgraph/how-tos/human_in_the_loop/review-tool-calls/. Repo: docs/03-ky-thuat/03-ai-rag-va-quan-sat.md; docs/04-kiem-thu/01-chien-luoc-va-nghiem-thu.md."}
+{"kind":"slide","id":"sl/n55v1t","slide":5,"title":"Khoảng trống và định vị đề tài","textShapes":16}
+{"kind":"shape","id":"sh/zqt4nadc","slide":5,"bbox":[0,0,1280,12]}
+{"kind":"textbox","id":"sh/0b25wfex","slide":5,"text":"Khoảng trống và định vị đề tài","textPreview":"Khoảng trống và định vị đề tài","textChars":30,"textLines":1,"bbox":[70,42,1135,58]}
+{"kind":"shape","id":"sh/lcbmp0vi","slide":5,"bbox":[70,112,60,4]}
+{"kind":"textbox","id":"sh/mdkny5cn","slide":5,"text":"VINAPAY  /  ĐỀ XUẤT NGHIÊN CỨU                         05 / 10","textPreview":"VINAPAY  /  ĐỀ XUẤT NGHIÊN CỨU                         05 / 10","textChars":62,"textLines":1,"bbox":[70,680,1140,20]}
+{"kind":"textbox","id":"sh/net4rad8","slide":5,"text":"Bốn vấn đề thiết kế cần được xử lý và kiểm chứng trong bản demo","textPreview":"Bốn vấn đề thiết kế cần được xử lý và kiểm chứng trong bản demo","textChars":63,"textLines":1,"bbox":[70,145,1090,46]}
+{"kind":"textbox","id":"sh/8f250fut","slide":5,"text":"AI có thể lẫn tư vấn với hành động","textPreview":"AI có thể lẫn tư vấn với hành động","textChars":34,"textLines":1,"bbox":[90,218,430,58]}
+{"kind":"textbox","id":"sh/9gbmtkve","slide":5,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[540,222,50,40]}
+{"kind":"textbox","id":"sh/2hg3mlwj","slide":5,"text":"Tách triage và policy Q&A; khách xác nhận trước khi tạo ticket","textPreview":"Tách triage và policy Q&A; khách xác nhận trước khi tạo ticket","textChars":62,"textLines":1,"bbox":[600,218,560,60]}
+{"kind":"shape","id":"sh/3ip4fqd4","slide":5,"bbox":[90,286,1060,1]}
+{"kind":"textbox","id":"sh/v6dkfit4","slide":5,"text":"RAG có thể thiếu nguồn hoặc trích sai","textPreview":"RAG có thể thiếu nguồn hoặc trích sai","textChars":37,"textLines":1,"bbox":[90,300,430,58]}
+{"kind":"textbox","id":"sh/u54jmdsj","slide":5,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[540,304,50,40]}
+{"kind":"textbox","id":"sh/h8f2hsba","slide":5,"text":"Trả citation từ nguồn; kiểm câu ngoài phạm vi và fallback","textPreview":"Trả citation từ nguồn; kiểm câu ngoài phạm vi và fallback","textChars":57,"textLines":1,"bbox":[600,300,560,60]}
+{"kind":"shape","id":"sh/g761onap","slide":5,"bbox":[90,368,1060,1]}
+{"kind":"textbox","id":"sh/72dkbit8","slide":5,"text":"Agent có thể vượt quyền hoặc ghi tiền","textPreview":"Agent có thể vượt quyền hoặc ghi tiền","textChars":37,"textLines":1,"bbox":[90,382,430,58]}
+{"kind":"textbox","id":"sh/6h4jidcn","slide":5,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[540,386,50,40]}
+{"kind":"textbox","id":"sh/t4v2dsby","slide":5,"text":"Tool điều tra chỉ đọc; backend buộc phê duyệt, snapshot, audit","textPreview":"Tool điều tra chỉ đọc; backend buộc phê duyệt, snapshot, audit","textChars":62,"textLines":1,"bbox":[600,382,560,60]}
+{"kind":"shape","id":"sh/83m1knat","slide":5,"bbox":[90,450,1060,1]}
+{"kind":"textbox","id":"sh/jetk7ytw","slide":5,"text":"Hiệu quả có thể bị tuyên bố khi chưa đo","textPreview":"Hiệu quả có thể bị tuyên bố khi chưa đo","textChars":39,"textLines":1,"bbox":[90,464,430,58]}
+{"kind":"textbox","id":"sh/ydkjetcb","slide":5,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[540,468,50,40]}
+{"kind":"textbox","id":"sh/m9k3qtwj","slide":5,"text":"Chốt corpus, baseline, metrics và môi trường trước khi kết luận","textPreview":"Chốt corpus, baseline, metrics và môi trường trước khi kết luận","textChars":63,"textLines":1,"bbox":[600,464,560,60]}
+{"kind":"shape","id":"sh/natkjydo","slide":5,"bbox":[90,532,1060,1]}
+{"kind":"shape","id":"sh/ob2ls3e9","slide":5,"bbox":[90,565,1060,52]}
+{"kind":"textbox","id":"sh/9cb2l8vu","slide":5,"text":"Định vị: thiết kế và đánh giá quy trình demo an toàn; không tuyên bố tự động hóa quyết định tài chính.","textPreview":"Định vị: thiết kế và đánh giá quy trình demo an toàn; không tuyên bố tự động hóa quyết định tài chính.","textChars":102,"textLines":1,"bbox":[110,571,1020,38]}
+{"kind":"notes","id":"nt/n55v1t","slide":5,"text":"Khoảng trống ở đây là định vị thiết kế/đánh giá của project, không phải khẳng định toàn ngành chưa có giải pháp. Nguồn repo: docs/01-nen-tang/02-kien-truc-va-quyet-dinh.md; docs/03-ky-thuat/03-ai-rag-va-quan-sat.md; docs/04-kiem-thu/01-chien-luoc-va-nghiem-thu.md."}
+{"kind":"slide","id":"sl/658d77","slide":6,"title":"Mục tiêu và câu hỏi nghiên cứu","textShapes":10}
+{"kind":"shape","id":"sh/jm5c3qhk","slide":6,"bbox":[0,0,1280,12]}
+{"kind":"textbox","id":"sh/knedcby5","slide":6,"text":"Mục tiêu và câu hỏi nghiên cứu","textPreview":"Mục tiêu và câu hỏi nghiên cứu","textChars":30,"textLines":1,"bbox":[70,42,1135,58]}
+{"kind":"shape","id":"sh/lonu5gzq","slide":6,"bbox":[70,112,60,4]}
+{"kind":"textbox","id":"sh/6pwvelgb","slide":6,"text":"VINAPAY  /  ĐỀ XUẤT NGHIÊN CỨU                         06 / 10","textPreview":"VINAPAY  /  ĐỀ XUẤT NGHIÊN CỨU                         06 / 10","textChars":62,"textLines":1,"bbox":[70,680,1140,20]}
+{"kind":"textbox","id":"sh/7a5c7qhw","slide":6,"text":"MỤC TIÊU","textPreview":"MỤC TIÊU","textChars":8,"textLines":1,"bbox":[75,145,300,32]}
+{"kind":"textbox","id":"sh/8bedgvyh","slide":6,"text":"Thiết kế, triển khai và đánh giá một bản demo xử lý khiếu nại có AI hỗ trợ nhưng có kiểm soát.","textPreview":"Thiết kế, triển khai và đánh giá một bản demo xử lý khiếu nại có AI hỗ trợ nhưng có kiểm soát.","textChars":94,"textLines":1,"bbox":[75,184,500,96]}
+{"kind":"shape","id":"sh/tcnu90zm","slide":6,"bbox":[620,150,2,390]}
+{"kind":"textbox","id":"sh/udgvi5g7","slide":6,"text":"CÂU HỎI NGHIÊN CỨU","textPreview":"CÂU HỎI NGHIÊN CỨU","textChars":18,"textLines":1,"bbox":[665,145,500,32]}
+{"kind":"textbox","id":"sh/vepcbahs","slide":6,"text":"RQ1  Mô hình hóa quy trình, trạng thái và quyền hạn ra sao?","textPreview":"RQ1  Mô hình hóa quy trình, trạng thái và quyền hạn ra sao?","textChars":59,"textLines":1,"bbox":[665,190,500,67]}
+{"kind":"textbox","id":"sh/f2h4bmpc","slide":6,"text":"RQ2  Giới hạn AI để không tự quyết định tài chính bằng cách nào?","textPreview":"RQ2  Giới hạn AI để không tự quyết định tài chính bằng cách nào?","textChars":64,"textLines":1,"bbox":[665,272,500,67]}
+{"kind":"textbox","id":"sh/e183ih8r","slide":6,"text":"RQ3  Guardrail nào ngăn sai quyền, dữ liệu bịa và thực thi sớm?","textPreview":"RQ3  Guardrail nào ngăn sai quyền, dữ liệu bịa và thực thi sớm?","textChars":63,"textLines":1,"bbox":[665,354,500,67]}
+{"kind":"textbox","id":"sh/1ozmdw7i","slide":6,"text":"RQ4  Bản demo đạt tiêu chí chức năng/an toàn ở mức nào?","textPreview":"RQ4  Bản demo đạt tiêu chí chức năng/an toàn ở mức nào?","textChars":55,"textLines":1,"bbox":[665,436,500,67]}
+{"kind":"textbox","id":"sh/0nqlkrqx","slide":6,"text":"Đóng góp dự kiến: quy trình tích hợp • bản demo full-stack • bộ kiểm thử bất biến • RAG có nguồn","textPreview":"Đóng góp dự kiến: quy trình tích hợp • bản demo full-stack • bộ kiểm thử bất biến • RAG có nguồn","textChars":96,"textLines":1,"bbox":[75,574,1100,50]}
+{"kind":"notes","id":"nt/658d77","slide":6,"text":"Các mục tiêu và câu hỏi là đề xuất học thuật dựa trên phạm vi repo, cần giảng viên xác nhận. Nguồn: docs/01-nen-tang/01-pham-vi-va-moc-phat-trien.md; docs/02-nghiep-vu/01-tiep-nhan-va-xu-ly-khieu-nai.md."}
+{"kind":"slide","id":"sl/cyng3j","slide":7,"title":"Phương pháp: thiết kế và đánh giá hệ thống","textShapes":19}
+{"kind":"shape","id":"sh/snitw7yx","slide":7,"bbox":[0,0,1280,12]}
+{"kind":"textbox","id":"sh/rm9cn2xc","slide":7,"text":"Phương pháp: thiết kế và đánh giá hệ thống","textPreview":"Phương pháp: thiết kế và đánh giá hệ thống","textChars":42,"textLines":1,"bbox":[70,42,1135,58]}
+{"kind":"shape","id":"sh/6l0buhgr","slide":7,"bbox":[70,112,60,4]}
+{"kind":"textbox","id":"sh/5kralcfm","slide":7,"text":"VINAPAY  /  ĐỀ XUẤT NGHIÊN CỨU                         07 / 10","textPreview":"VINAPAY  /  ĐỀ XUẤT NGHIÊN CỨU                         07 / 10","textChars":62,"textLines":1,"bbox":[70,680,1140,20]}
+{"kind":"textbox","id":"sh/4jyts7y1","slide":7,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[75,190,100,58]}
+{"kind":"shape","id":"sh/jipsj2xg","slide":7,"bbox":[75,255,220,4]}
+{"kind":"textbox","id":"sh/ihgbqxgv","slide":7,"text":"Phân tích","textPreview":"Phân tích","textChars":9,"textLines":1,"bbox":[75,277,230,35]}
+{"kind":"textbox","id":"sh/hw7ahsfa","slide":7,"text":"Yêu cầu, actor, loại case, trạng thái, quyền","textPreview":"Yêu cầu, actor, loại case, trạng thái, quyền","textChars":44,"textLines":1,"bbox":[75,327,230,110]}
+{"kind":"textbox","id":"sh/wvytonyp","slide":7,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[305,266,45,42]}
+{"kind":"textbox","id":"sh/214jux07","slide":7,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[365,190,100,58]}
+{"kind":"shape","id":"sh/n2dk32hs","slide":7,"bbox":[365,255,220,4]}
+{"kind":"textbox","id":"sh/onmlw7id","slide":7,"text":"Thiết kế","textPreview":"Thiết kế","textChars":8,"textLines":1,"bbox":[365,277,230,35]}
+{"kind":"textbox","id":"sh/pov25czy","slide":7,"text":"Kiến trúc, state machine, dữ liệu, guardrail","textPreview":"Kiến trúc, state machine, dữ liệu, guardrail","textChars":44,"textLines":1,"bbox":[365,327,230,110]}
+{"kind":"textbox","id":"sh/exkjqx0b","slide":7,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[595,266,45,42]}
+{"kind":"textbox","id":"sh/fytkz2hw","slide":7,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[655,190,100,58]}
+{"kind":"shape","id":"sh/0z21sni1","slide":7,"bbox":[655,255,220,4]}
+{"kind":"textbox","id":"sh/10v21szm","slide":7,"text":"Xây dựng","textPreview":"Xây dựng","textChars":8,"textLines":1,"bbox":[655,277,230,35]}
+{"kind":"textbox","id":"sh/qtkjmd0z","slide":7,"text":"Giao diện, API, engine, trợ lý, audit","textPreview":"Giao diện, API, engine, trợ lý, audit","textChars":37,"textLines":1,"bbox":[655,327,230,110]}
+{"kind":"textbox","id":"sh/rutkvihk","slide":7,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[885,266,45,42]}
+{"kind":"textbox","id":"sh/vypg3exc","slide":7,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[945,190,100,58]}
+{"kind":"shape","id":"sh/udgzu9gr","slide":7,"bbox":[945,255,220,4]}
+{"kind":"textbox","id":"sh/h07i5ofi","slide":7,"text":"Đánh giá","textPreview":"Đánh giá","textChars":8,"textLines":1,"bbox":[945,277,230,35]}
+{"kind":"textbox","id":"sh/wzyhwjyx","slide":7,"text":"Test bất biến, RAG, E2E, lỗi và giới hạn","textPreview":"Test bất biến, RAG, E2E, lỗi và giới hạn","textChars":40,"textLines":1,"bbox":[945,327,230,110]}
+{"kind":"shape","id":"sh/j2907yxo","slide":7,"bbox":[75,500,1090,95]}
+{"kind":"textbox","id":"sh/i10zytg3","slide":7,"text":"Bằng chứng chính","textPreview":"Bằng chứng chính","textChars":16,"textLines":1,"bbox":[100,514,230,28]}
+{"kind":"textbox","id":"sh/54ri9ofe","slide":7,"text":"Ma trận yêu cầu-test • corpus gán nhãn • kết quả test/eval • mô tả môi trường và phiên bản","textPreview":"Ma trận yêu cầu-test • corpus gán nhãn • kết quả test/eval • mô tả môi trường và phiên bản","textChars":90,"textLines":1,"bbox":[100,548,1010,34]}
+{"kind":"notes","id":"nt/cyng3j","slide":7,"text":"Phương pháp được đề xuất là design-and-evaluate cho bản demo. Nếu chưa có user study hoặc vận hành thực tế, chỉ kết luận dựa trên kiểm thử kỹ thuật. Nguồn nội bộ: docs/04-kiem-thu/01-chien-luoc-va-nghiem-thu.md."}
+{"kind":"slide","id":"sl/docp4c","slide":8,"title":"Quy trình nghiệp vụ và ranh giới tin cậy","textShapes":14}
+{"kind":"shape","id":"sh/r698byd0","slide":8,"bbox":[0,0,1280,12]}
+{"kind":"textbox","id":"sh/c7i9kjul","slide":8,"text":"Quy trình nghiệp vụ và ranh giới tin cậy","textPreview":"Quy trình nghiệp vụ và ranh giới tin cậy","textChars":40,"textLines":1,"bbox":[70,42,1135,58]}
+{"kind":"shape","id":"sh/d8rqdov6","slide":8,"bbox":[70,112,60,4]}
+{"kind":"textbox","id":"sh/21gre9cj","slide":8,"text":"VINAPAY  /  ĐỀ XUẤT NGHIÊN CỨU                         08 / 10","textPreview":"VINAPAY  /  ĐỀ XUẤT NGHIÊN CỨU                         08 / 10","textChars":62,"textLines":1,"bbox":[70,680,1140,20]}
+{"kind":"shape","id":"sh/32987ed4","slide":8,"bbox":[70,210,175,100]}
+{"kind":"textbox","id":"sh/43i9gjup","slide":8,"text":"Khách gửi\nkhiếu nại","textPreview":"Khách gửi | khiếu nại","textChars":19,"textLines":2,"bbox":[80,220,155,80]}
+{"kind":"shape","id":"sh/p4rq9ovu","slide":8,"bbox":[285,210,185,100]}
+{"kind":"textbox","id":"sh/udg7a9c7","slide":8,"text":"Xác thực owner\n+ tạo ticket","textPreview":"Xác thực owner | + tạo ticket","textChars":27,"textLines":2,"bbox":[295,220,165,80]}
+{"kind":"shape","id":"sh/fep83eds","slide":8,"bbox":[510,210,175,100]}
+{"kind":"textbox","id":"sh/z6d47e10","slide":8,"text":"Điều tra\nchỉ đọc","textPreview":"Điều tra | chỉ đọc","textChars":16,"textLines":2,"bbox":[520,220,155,80]}
+{"kind":"shape","id":"sh/y543e90v","slide":8,"bbox":[725,210,200,100]}
+{"kind":"textbox","id":"sh/l8vm9oj6","slide":8,"text":"Đề xuất / chờ /\nmanual review","textPreview":"Đề xuất / chờ / | manual review","textChars":29,"textLines":2,"bbox":[735,220,180,80]}
+{"kind":"shape","id":"sh/k7mlgjil","slide":8,"bbox":[965,210,180,100]}
+{"kind":"textbox","id":"sh/7ux4byhc","slide":8,"text":"Nhân viên\nphê duyệt","textPreview":"Nhân viên | phê duyệt","textChars":19,"textLines":2,"bbox":[975,220,160,80]}
+{"kind":"shape","id":"sh/m943it0r","slide":8,"bbox":[965,405,180,100]}
+{"kind":"textbox","id":"sh/9wfmdozi","slide":8,"text":"Thực thi +\nledger + audit","textPreview":"Thực thi + | ledger + audit","textChars":25,"textLines":2,"bbox":[975,415,160,80]}
+{"kind":"textbox","id":"sh/8v6lk3ix","slide":8,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[245,235,40,40]}
+{"kind":"textbox","id":"sh/nytkzu18","slide":8,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[470,235,40,40]}
+{"kind":"textbox","id":"sh/2dk36p0n","slide":8,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[685,235,40,40]}
+{"kind":"textbox","id":"sh/6ts7exkv","slide":8,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[925,235,40,40]}
+{"kind":"textbox","id":"sh/ru1on21g","slide":8,"text":"↓","textPreview":"↓","textChars":1,"textLines":1,"bbox":[1030,320,45,55]}
+{"kind":"textbox","id":"sh/svapg721","slide":8,"text":"AI không tạo số tiền hoặc bằng chứng  •  Không có nhánh từ đề xuất tới chi trả  •  Khách chỉ đọc dữ liệu của mình","textPreview":"AI không tạo số tiền hoặc bằng chứng  •  Không có nhánh từ đề xuất tới chi trả  •  Khách chỉ đọc dữ liệu của mình","textChars":113,"textLines":1,"bbox":[95,548,1080,54]}
+{"kind":"notes","id":"nt/docp4c","slide":8,"text":"Tóm lược quy trình từ docs/02-nghiep-vu/01-tiep-nhan-va-xu-ly-khieu-nai.md và kiến trúc trong ARCHITECTURE.md. Mũi tên biểu thị luồng ở mức khái quát; thực tế còn nhánh từ chối, chờ đối tác, lỗi thực thi và hoàn tất không hành động."}
+{"kind":"slide","id":"sl/ph4gop","slide":9,"title":"Kế hoạch đánh giá và tiêu chí nghiệm thu","textShapes":18}
+{"kind":"shape","id":"sh/o3a1writ","slide":9,"bbox":[0,0,1280,12]}
+{"kind":"textbox","id":"sh/n2103m18","slide":9,"text":"Kế hoạch đánh giá và tiêu chí nghiệm thu","textPreview":"Kế hoạch đánh giá và tiêu chí nghiệm thu","textChars":40,"textLines":1,"bbox":[70,42,1135,58]}
+{"kind":"shape","id":"sh/21sjuh0n","slide":9,"bbox":[70,112,60,4]}
+{"kind":"textbox","id":"sh/xs3i9gja","slide":9,"text":"VINAPAY  /  ĐỀ XUẤT NGHIÊN CỨU                         09 / 10","textPreview":"VINAPAY  /  ĐỀ XUẤT NGHIÊN CỨU                         09 / 10","textChars":62,"textLines":1,"bbox":[70,680,1140,20]}
+{"kind":"shape","id":"sh/cra10bip","slide":9,"bbox":[70,150,1140,83]}
+{"kind":"textbox","id":"sh/b610761k","slide":9,"text":"Phân loại","textPreview":"Phân loại","textChars":9,"textLines":1,"bbox":[90,159,200,30]}
+{"kind":"textbox","id":"sh/a5sjy10z","slide":9,"text":"Corpus câu khiếu nại có nhãn chuẩn","textPreview":"Corpus câu khiếu nại có nhãn chuẩn","textChars":34,"textLines":1,"bbox":[310,155,350,65]}
+{"kind":"textbox","id":"sh/lw32dgjm","slide":9,"text":"Accuracy / macro-F1 / lỗi theo lớp; baseline rule-only","textPreview":"Accuracy / macro-F1 / lỗi theo lớp; baseline rule-only","textChars":54,"textLines":1,"bbox":[690,155,490,65]}
+{"kind":"textbox","id":"sh/kvu14bi1","slide":9,"text":"Policy RAG","textPreview":"Policy RAG","textChars":10,"textLines":1,"bbox":[90,247,200,30]}
+{"kind":"textbox","id":"sh/excjudor","slide":9,"text":"Câu hỏi có đáp án, nguồn và clause chuẩn","textPreview":"Câu hỏi có đáp án, nguồn và clause chuẩn","textChars":40,"textLines":1,"bbox":[310,243,350,65]}
+{"kind":"textbox","id":"sh/fylk3ypc","slide":9,"text":"Citation, groundedness, answer relevance, từ chối ngoài phạm vi","textPreview":"Citation, groundedness, answer relevance, từ chối ngoài phạm vi","textChars":63,"textLines":1,"bbox":[690,243,490,65]}
+{"kind":"shape","id":"sh/gzu1w36x","slide":9,"bbox":[70,326,1140,83]}
+{"kind":"textbox","id":"sh/1032587i","slide":9,"text":"An toàn nghiệp vụ","textPreview":"An toàn nghiệp vụ","textChars":17,"textLines":1,"bbox":[90,335,200,30]}
+{"kind":"textbox","id":"sh/21cjydo3","slide":9,"text":"Owner, tier, snapshot, approval, retry","textPreview":"Owner, tier, snapshot, approval, retry","textChars":38,"textLines":1,"bbox":[310,331,350,65]}
+{"kind":"textbox","id":"sh/32lk7ip8","slide":9,"text":"Pass/fail; lỗi nghiêm trọng phải bằng 0 trong ca bắt buộc","textPreview":"Pass/fail; lỗi nghiêm trọng phải bằng 0 trong ca bắt buộc","textChars":57,"textLines":1,"bbox":[690,331,490,65]}
+{"kind":"textbox","id":"sh/o3ul0n6t","slide":9,"text":"Luồng đầu-cuối","textPreview":"Luồng đầu-cuối","textChars":14,"textLines":1,"bbox":[90,423,200,30]}
+{"kind":"textbox","id":"sh/pon29s7e","slide":9,"text":"Kịch bản khách + nhân viên qua API/UI","textPreview":"Kịch bản khách + nhân viên qua API/UI","textChars":37,"textLines":1,"bbox":[310,419,350,65]}
+{"kind":"textbox","id":"sh/i5sjmtoj","slide":9,"text":"Hoàn tất kịch bản, trạng thái nhất quán, lỗi phát hiện","textPreview":"Hoàn tất kịch bản, trạng thái nhất quán, lỗi phát hiện","textChars":54,"textLines":1,"bbox":[690,419,490,65]}
+{"kind":"shape","id":"sh/j61kvep4","slide":9,"bbox":[70,502,1140,83]}
+{"kind":"textbox","id":"sh/nyd87q1k","slide":9,"text":"Fallback","textPreview":"Fallback","textChars":8,"textLines":1,"bbox":[90,511,200,30]}
+{"kind":"textbox","id":"sh/mx47el0z","slide":9,"text":"LLM/index không khả dụng; restart DB","textPreview":"LLM/index không khả dụng; restart DB","textChars":36,"textLines":1,"bbox":[310,507,350,65]}
+{"kind":"textbox","id":"sh/90fq90jq","slide":9,"text":"Form/rule vẫn chạy, không sinh thao tác ngoài ý muốn","textPreview":"Form/rule vẫn chạy, không sinh thao tác ngoài ý muốn","textChars":52,"textLines":1,"bbox":[690,507,490,65]}
+{"kind":"textbox","id":"sh/8zmpgvi5","slide":9,"text":"Chốt ngưỡng sau khi xem phân bố dữ liệu và hậu quả lỗi; không ghi mục tiêu thành kết quả thực đo.","textPreview":"Chốt ngưỡng sau khi xem phân bố dữ liệu và hậu quả lỗi; không ghi mục tiêu thành kết quả thực đo.","textChars":97,"textLines":1,"bbox":[78,600,1110,38]}
+{"kind":"notes","id":"nt/ph4gop","slide":9,"text":"Nguồn: docs/04-kiem-thu/01-chien-luoc-va-nghiem-thu.md; docs/03-ky-thuat/03-ai-rag-va-quan-sat.md. Đoạn này đề xuất cách đánh giá; chưa hàm ý đã chạy hoặc đạt các chỉ số."}
+{"kind":"slide","id":"sl/v7g3qi","slide":10,"title":"Đầu ra cần hoàn thiện và các điểm xin duyệt","textShapes":10}
+{"kind":"shape","id":"sh/nq5g72x0","slide":10,"bbox":[0,0,1280,12]}
+{"kind":"textbox","id":"sh/oryxg7el","slide":10,"text":"Đầu ra cần hoàn thiện và các điểm xin duyệt","textPreview":"Đầu ra cần hoàn thiện và các điểm xin duyệt","textChars":43,"textLines":1,"bbox":[70,42,1135,58]}
+{"kind":"shape","id":"sh/ps7y9cf6","slide":10,"bbox":[70,112,60,4]}
+{"kind":"textbox","id":"sh/elwfaxwj","slide":10,"text":"VINAPAY  /  ĐỀ XUẤT NGHIÊN CỨU                         10 / 10","textPreview":"VINAPAY  /  ĐỀ XUẤT NGHIÊN CỨU                         10 / 10","textChars":62,"textLines":1,"bbox":[70,680,1140,20]}
+{"kind":"textbox","id":"sh/fm5w32xo","slide":10,"text":"ĐẦU RA CỦA BA GIAI ĐOẠN","textPreview":"ĐẦU RA CỦA BA GIAI ĐOẠN","textChars":23,"textLines":1,"bbox":[75,145,530,32]}
+{"kind":"textbox","id":"sh/0nexc7e9","slide":10,"text":"01   Đề cương: vấn đề, mục tiêu, phạm vi, câu hỏi","textPreview":"01   Đề cương: vấn đề, mục tiêu, phạm vi, câu hỏi","textChars":49,"textLines":1,"bbox":[75,190,545,50]}
+{"kind":"textbox","id":"sh/1one5cfu","slide":10,"text":"02   Tổng quan: bảng nguồn, nhận xét, khoảng trống","textPreview":"02   Tổng quan: bảng nguồn, nhận xét, khoảng trống","textChars":50,"textLines":1,"bbox":[75,255,545,50]}
+{"kind":"textbox","id":"sh/qxcf6dw7","slide":10,"text":"03   Phương pháp: sơ đồ, corpus, metrics, test plan","textPreview":"03   Phương pháp: sơ đồ, corpus, metrics, test plan","textChars":51,"textLines":1,"bbox":[75,320,545,50]}
+{"kind":"textbox","id":"sh/rylwzixs","slide":10,"text":"04   Báo cáo: kết quả, giới hạn, tài liệu tham khảo","textPreview":"04   Báo cáo: kết quả, giới hạn, tài liệu tham khảo","textChars":51,"textLines":1,"bbox":[75,385,545,50]}
+{"kind":"shape","id":"sh/nadozahc","slide":10,"bbox":[655,150,2,350]}
+{"kind":"textbox","id":"sh/m94nq5gr","slide":10,"text":"CẦN XÁC NHẬN VỚI GIẢNG VIÊN","textPreview":"CẦN XÁC NHẬN VỚI GIẢNG VIÊN","textChars":27,"textLines":1,"bbox":[700,145,490,32]}
+{"kind":"textbox","id":"sh/9cv610z2","slide":10,"text":"• Tên đề tài và trọng tâm đóng góp\n• Có cần khảo sát / phỏng vấn người dùng?\n• Corpus, ngưỡng và cách gán nhãn\n• Nguồn pháp lý chính thức cần trích\n• Tiến độ thực tế và yêu cầu nghiệm thu","textPreview":"• Tên đề tài và trọng tâm đóng góp | • Có cần khảo sát / phỏng vấn người dùng? | • Corpus, ngưỡng và cách gán nhãn | • Nguồn pháp lý chín...","textChars":187,"textLines":5,"bbox":[700,190,500,250]}
+{"kind":"shape","id":"sh/obm5sfyh","slide":10,"bbox":[75,520,1100,70]}
+{"kind":"textbox","id":"sh/byxo3ah8","slide":10,"text":"Repo đã có nền tảng sản phẩm; hồ sơ nghiên cứu vẫn cần nguồn trích dẫn, phê duyệt và kết quả đánh giá có thể kiểm chứng.","textPreview":"Repo đã có nền tảng sản phẩm; hồ sơ nghiên cứu vẫn cần nguồn trích dẫn, phê duyệt và kết quả đánh giá có thể kiểm chứng.","textChars":120,"textLines":1,"bbox":[98,528,1055,53]}
+{"kind":"notes","id":"nt/v7g3qi","slide":10,"text":"Kế hoạch tuần tham khảo và danh sách đầu ra được trình bày đầy đủ trong PDF đi kèm. Các câu hỏi xin duyệt là những nội dung chưa thể suy ra chắc chắn từ repo."}

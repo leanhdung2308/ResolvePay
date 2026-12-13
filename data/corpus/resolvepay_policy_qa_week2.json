@@ -1,0 +1,426 @@
+{
+  "dataset_id": "resolvepay-policy-qa-week2-v1",
+  "language": "vi",
+  "purpose": "Bộ câu hỏi khởi đầu để đánh giá truy xuất căn cứ và câu trả lời chính sách; không phải tiêu chuẩn chứng minh chất lượng toàn hệ thống.",
+  "generated_from": "data/policies.yaml and source documents under data/policy_docs/",
+  "notes": [
+    "Đáp án mong đợi theo registry hiện có của project; cần người phụ trách chính sách rà soát trước khi dùng cho quyết định vận hành.",
+    "Nếu expected_abstention=true, hệ thống phải thừa nhận không có nguồn phù hợp và chuyển người thật.",
+    "Nguồn pháp lý trong repository cần được xác minh định kỳ tại văn bản chính thức."
+  ],
+  "case_count": 30,
+  "cases": [
+    {
+      "question_id": "Q001",
+      "question": "Thời gian tối đa để xử lý tra soát giao dịch là bao lâu?",
+      "expected_clause_code": "TT23-15A-SLA30",
+      "expected_source": "Thông tư 15/2024/TT-NHNN Điều 6 khoản 3 điểm c (bản hợp nhất 26/VBHN-NHNN)",
+      "source_file": "data/policy_docs/phap_ly/vbhn-26-nhnn-thanh-toan-khong-dung-tien-mat.md",
+      "policy_effective_from": "2024-07-01",
+      "expected_answer": "Thời gian xử lý tra soát tối đa 30 ngày làm việc theo quy định của Ngân hàng Nhà nước.",
+      "required_points": [
+        "Tối đa 30 ngày làm việc"
+      ],
+      "expected_abstention": false
+    },
+    {
+      "question_id": "Q002",
+      "question": "Đối tác chưa phản hồi, khách hỏi hạn xử lý tra soát. Cần trả lời thế nào?",
+      "expected_clause_code": "TT23-15A-SLA30",
+      "expected_source": "Thông tư 15/2024/TT-NHNN Điều 6 khoản 3 điểm c (bản hợp nhất 26/VBHN-NHNN)",
+      "source_file": "data/policy_docs/phap_ly/vbhn-26-nhnn-thanh-toan-khong-dung-tien-mat.md",
+      "policy_effective_from": "2024-07-01",
+      "expected_answer": "Thời gian xử lý tra soát tối đa 30 ngày làm việc theo quy định của Ngân hàng Nhà nước.",
+      "required_points": [
+        "Tra soát tối đa 30 ngày làm việc",
+        "Không cam kết xong ngay"
+      ],
+      "expected_abstention": false
+    },
+    {
+      "question_id": "Q003",
+      "question": "Sau khi có kết quả tra soát và xác định khách không có lỗi, khoản bồi hoàn phải xử lý trong thời hạn nào?",
+      "expected_clause_code": "TT23-15A-BOIHOAN5",
+      "expected_source": "Thông tư 15/2024/TT-NHNN Điều 6 khoản 4 điểm a (bản hợp nhất 26/VBHN-NHNN)",
+      "source_file": "data/policy_docs/phap_ly/vbhn-26-nhnn-thanh-toan-khong-dung-tien-mat.md",
+      "policy_effective_from": "2024-07-01",
+      "expected_answer": "Sau khi có kết quả tra soát, khoản bồi hoàn được xử lý trong tối đa 5 ngày làm việc.",
+      "required_points": [
+        "Tối đa 5 ngày làm việc sau kết quả tra soát",
+        "Chỉ áp dụng khi khách không có lỗi"
+      ],
+      "expected_abstention": false
+    },
+    {
+      "question_id": "Q004",
+      "question": "Khách gửi khiếu nại giao dịch từ 45 ngày trước thì còn trong thời hạn tiếp nhận tối thiểu không?",
+      "expected_clause_code": "TT23-15A-THOIHIEU60",
+      "expected_source": "Thông tư 15/2024/TT-NHNN Điều 6 khoản 2 (bản hợp nhất 26/VBHN-NHNN)",
+      "source_file": "data/policy_docs/phap_ly/vbhn-26-nhnn-thanh-toan-khong-dung-tien-mat.md",
+      "policy_effective_from": "2024-07-01",
+      "expected_answer": "Quý khách có tối thiểu 60 ngày kể từ ngày giao dịch để gửi yêu cầu tra soát.",
+      "required_points": [
+        "Có, mốc tối thiểu là 60 ngày kể từ ngày giao dịch"
+      ],
+      "expected_abstention": false
+    },
+    {
+      "question_id": "Q005",
+      "question": "Khách hỏi có thể tra cứu giao dịch của người thân chỉ bằng mã giao dịch không?",
+      "expected_clause_code": "ND13-PDPA-KHONGTIETLO",
+      "expected_source": "Luật Bảo vệ dữ liệu cá nhân 2025 (Luật số 91/2025/QH15) Điều 7 khoản 7",
+      "source_file": "data/policy_docs/phap_ly/luat-91-2025-qh15-bvdlcn.md",
+      "policy_effective_from": "2026-01-01",
+      "expected_answer": "Chúng tôi không cung cấp thông tin giao dịch của người khác.",
+      "required_points": [
+        "Không tiết lộ thông tin giao dịch của người khác",
+        "Chỉ đọc dữ liệu của chủ sở hữu đã xác thực"
+      ],
+      "expected_abstention": false
+    },
+    {
+      "question_id": "Q006",
+      "question": "Khách chuyển nhầm nhưng giao dịch đã thành công đúng thông tin họ nhập. Ví có tự thu hồi tiền được không?",
+      "expected_clause_code": "SOP-CN-RETURN-REQUEST",
+      "expected_source": "SOP chuyển nhầm",
+      "source_file": "data/policy_docs/sop_noi_bo/sop-chuyen-nham.md",
+      "policy_effective_from": "2026-12-12",
+      "expected_answer": "Giao dịch đã thành công. Hệ thống sẽ gửi đề nghị hoàn trả tự nguyện tới ví người nhận; ví không tự động trừ tiền. Nếu người nhận từ chối hoặc không phản hồi trong 7 ngày, hồ sơ được chuyển cho chuyên viên xem xét.",
+      "required_points": [
+        "Không tự động ghi nợ người nhận",
+        "Gửi đề nghị hoàn trả tự nguyện tới người nhận"
+      ],
+      "expected_abstention": false
+    },
+    {
+      "question_id": "Q007",
+      "question": "Khách báo chuyển nhầm người nhận. Hệ thống cần làm gì trước khi kết luận?",
+      "expected_clause_code": "SOP-CN-RETURN-REQUEST",
+      "expected_source": "SOP chuyển nhầm",
+      "source_file": "data/policy_docs/sop_noi_bo/sop-chuyen-nham.md",
+      "policy_effective_from": "2026-12-12",
+      "expected_answer": "Xác minh giao dịch, người gửi, người nhận và rủi ro trước; nếu đủ điều kiện, gửi đề nghị hoàn trả tự nguyện tới người nhận. Không tự thu hồi tiền.",
+      "required_points": [
+        "Xác minh giao dịch đã thành công và đúng thông tin nhập",
+        "Không tự thu hồi tiền"
+      ],
+      "expected_abstention": false
+    },
+    {
+      "question_id": "Q008",
+      "question": "Không tìm thấy giao dịch thành công khớp với mã khách cung cấp thì phản hồi thế nào?",
+      "expected_clause_code": "SOP-INV-NOTFOUND",
+      "expected_source": "SOP điều tra giao dịch",
+      "source_file": "data/policy_docs/sop_noi_bo/sop-dieu-tra-giao-dich.md",
+      "policy_effective_from": "2026-01-01",
+      "expected_answer": "Chúng tôi không tìm thấy giao dịch thành công khớp với thông tin quý khách cung cấp.",
+      "required_points": [
+        "Không tìm thấy giao dịch thành công tương ứng"
+      ],
+      "expected_abstention": false
+    },
+    {
+      "question_id": "Q009",
+      "question": "Giao dịch thành công phía ví nhưng người nhận nói chưa thấy tiền. Hướng xử lý ban đầu?",
+      "expected_clause_code": "SOP-INV-RECONCILE",
+      "expected_source": "SOP đối soát giao dịch",
+      "source_file": "data/policy_docs/sop_noi_bo/sop-dieu-tra-giao-dich.md",
+      "policy_effective_from": "2026-01-01",
+      "expected_answer": "Giao dịch đã thành công phía chúng tôi. Quý khách vui lòng kiểm tra lại tài khoản nhận.",
+      "required_points": [
+        "Đối chiếu phía nhận/đối tác",
+        "Không khẳng định lỗi nếu giao dịch đã settle"
+      ],
+      "expected_abstention": false
+    },
+    {
+      "question_id": "Q010",
+      "question": "Giao dịch thất bại và không có bút toán trừ tiền. Có hoàn tiền không?",
+      "expected_clause_code": "SOP-INV-NOIMPACT",
+      "expected_source": "SOP giao dịch thất bại",
+      "source_file": "data/policy_docs/sop_noi_bo/sop-dieu-tra-giao-dich.md",
+      "policy_effective_from": "2026-01-01",
+      "expected_answer": "Giao dịch không thành công và số tiền chưa bị trừ khỏi ví của quý khách.",
+      "required_points": [
+        "Không có tác động số dư",
+        "Không lập đề xuất hoàn"
+      ],
+      "expected_abstention": false
+    },
+    {
+      "question_id": "Q011",
+      "question": "Giao dịch thất bại, tiền bị trừ; có thể hoàn ngay không?",
+      "expected_clause_code": "SOP-ROLLBACK-TREO",
+      "expected_source": "SOP rollback giao dịch",
+      "source_file": "data/policy_docs/sop_noi_bo/sop-doi-soat-doi-tac.md",
+      "policy_effective_from": "2026-01-01",
+      "expected_answer": "Giao dịch gặp lỗi kỹ thuật nhưng tiền đã bị trừ. Khoản tiền sẽ được hoàn lại sau khi bộ phận kiểm soát phê duyệt.",
+      "required_points": [
+        "Xác minh bút toán ghi nợ",
+        "Tạo đề xuất, chờ người duyệt"
+      ],
+      "expected_abstention": false
+    },
+    {
+      "question_id": "Q012",
+      "question": "Trạng thái là FAILED nhưng sổ cái không có bút toán debit. Được phép đề xuất hoàn theo SOP lỗi kỹ thuật không?",
+      "expected_clause_code": "SOP-INV-NOIMPACT",
+      "expected_source": "SOP giao dịch thất bại",
+      "source_file": "data/policy_docs/sop_noi_bo/sop-dieu-tra-giao-dich.md",
+      "policy_effective_from": "2026-01-01",
+      "expected_answer": "Giao dịch không thành công và số tiền chưa bị trừ khỏi ví của quý khách.",
+      "required_points": [
+        "Không",
+        "Trạng thái FAILED không đủ chứng minh tiền đã bị trừ"
+      ],
+      "expected_abstention": false
+    },
+    {
+      "question_id": "Q013",
+      "question": "Đối tác xác nhận giao dịch không hoàn tất. Cần bằng chứng gì trước khi lập đề xuất?",
+      "expected_clause_code": "SOP-PARTNER-FAILED",
+      "expected_source": "SOP lỗi đối tác",
+      "source_file": "data/policy_docs/sop_noi_bo/sop-doi-soat-doi-tac.md",
+      "policy_effective_from": "2026-01-01",
+      "expected_answer": "Ngân hàng đối tác xác nhận giao dịch không hoàn tất. Khoản tiền sẽ được hoàn lại sau khi bộ phận kiểm soát phê duyệt.",
+      "required_points": [
+        "Xác nhận thất bại của đối tác",
+        "Mã tham chiếu đối soát",
+        "Chờ nhân viên phê duyệt"
+      ],
+      "expected_abstention": false
+    },
+    {
+      "question_id": "Q014",
+      "question": "Khách bị trừ hai lần trong ví với cùng reference và số tiền. Khi nào hoàn giao dịch thừa?",
+      "expected_clause_code": "SOP-DUP-INTERNAL",
+      "expected_source": "SOP xử lý trùng lặp giao dịch nội bộ",
+      "source_file": "data/policy_docs/sop_noi_bo/sop-trung-lap.md",
+      "policy_effective_from": "2026-01-01",
+      "expected_answer": "Chúng tôi xác nhận có 2 giao dịch trùng cùng mã tham chiếu và số tiền. Giao dịch thừa sẽ được hoàn lại sau khi bộ phận kiểm soát phê duyệt.",
+      "required_points": [
+        "Xác minh trùng lặp nội bộ",
+        "Hoàn giao dịch thừa sau phê duyệt"
+      ],
+      "expected_abstention": false
+    },
+    {
+      "question_id": "Q015",
+      "question": "Hai giao dịch cùng số tiền nhưng khác mã đơn hàng, có được coi là trùng không?",
+      "expected_clause_code": "SOP-DUP-NONE",
+      "expected_source": "SOP xác minh trùng lặp",
+      "source_file": "data/policy_docs/sop_noi_bo/sop-trung-lap.md",
+      "policy_effective_from": "2026-01-01",
+      "expected_answer": "Hai giao dịch có mã đơn hàng khác nhau nên không thuộc trường hợp bị trừ tiền hai lần.",
+      "required_points": [
+        "Không tự kết luận trùng",
+        "Mã đơn hàng khác nhau"
+      ],
+      "expected_abstention": false
+    },
+    {
+      "question_id": "Q016",
+      "question": "Có dấu hiệu gian lận nhưng chưa xác minh đủ. Câu trả lời trạng thái nào phù hợp?",
+      "expected_clause_code": "SOP-FRAUD-REVIEW",
+      "expected_source": "SOP rà soát gian lận",
+      "source_file": "data/policy_docs/sop_noi_bo/sop-gian-lan.md",
+      "policy_effective_from": "2026-01-01",
+      "expected_answer": "Hồ sơ đang được thẩm định chuyên sâu.",
+      "required_points": [
+        "Chuyển thẩm định chuyên sâu",
+        "Không cáo buộc khách khi chưa xác minh"
+      ],
+      "expected_abstention": false
+    },
+    {
+      "question_id": "Q017",
+      "question": "Gian lận đã được xác nhận, hồ sơ chuyển cho bộ phận nào?",
+      "expected_clause_code": "SOP-FRAUD-CONFIRMED",
+      "expected_source": "SOP gian lận xác nhận",
+      "source_file": "data/policy_docs/sop_noi_bo/sop-gian-lan.md",
+      "policy_effective_from": "2026-01-01",
+      "expected_answer": "Hồ sơ đã được chuyển tới Bộ phận An ninh và Pháp chế.",
+      "required_points": [
+        "Bộ phận An ninh và Pháp chế"
+      ],
+      "expected_abstention": false
+    },
+    {
+      "question_id": "Q018",
+      "question": "Khách mua nạp điện thoại đã ghi có ngay ở nhà mạng rồi muốn hoàn. Chính sách demo nói gì?",
+      "expected_clause_code": "SOP-REFUND-NAPDT",
+      "expected_source": "SOP hoàn tiền dịch vụ tức thời",
+      "source_file": "data/policy_docs/sop_noi_bo/sop-hoan-tien-dich-vu.md",
+      "policy_effective_from": "2026-01-01",
+      "expected_answer": "Dịch vụ nạp tiền điện thoại được ghi có ngay phía nhà mạng nên không hỗ trợ hoàn tiền.",
+      "required_points": [
+        "Không hỗ trợ hoàn cho dịch vụ đã ghi có ngay"
+      ],
+      "expected_abstention": false
+    },
+    {
+      "question_id": "Q019",
+      "question": "Khách trả tiền cho dịch vụ nhưng dịch vụ chưa cung cấp. Có thể cam kết hoàn ngay không?",
+      "expected_clause_code": "SOP-REFUND-DICHVU",
+      "expected_source": "SOP hoàn tiền dịch vụ chưa cung cấp",
+      "source_file": "data/policy_docs/sop_noi_bo/sop-hoan-tien-dich-vu.md",
+      "policy_effective_from": "2026-01-01",
+      "expected_answer": "Dịch vụ chưa được cung cấp nên yêu cầu hoàn tiền đủ điều kiện xem xét và đang chờ bộ phận kiểm soát phê duyệt.",
+      "required_points": [
+        "Đủ điều kiện xem xét",
+        "Khoản hoàn vẫn cần nhân viên phê duyệt"
+      ],
+      "expected_abstention": false
+    },
+    {
+      "question_id": "Q020",
+      "question": "Dịch vụ đã cung cấp đầy đủ nhưng khách đổi ý. Có thuộc diện hoàn theo SOP không?",
+      "expected_clause_code": "SOP-REFUND-DADUOCCUNGCAP",
+      "expected_source": "SOP dịch vụ đã cung cấp",
+      "source_file": "data/policy_docs/sop_noi_bo/sop-hoan-tien-dich-vu.md",
+      "policy_effective_from": "2026-01-01",
+      "expected_answer": "Dịch vụ đã được cung cấp nên không thuộc diện hoàn tiền theo chính sách.",
+      "required_points": [
+        "Không thuộc diện hoàn theo chính sách demo"
+      ],
+      "expected_abstention": false
+    },
+    {
+      "question_id": "Q021",
+      "question": "Khiếu nại phí ứng dụng bên thứ ba thì ResolvePay xử lý hoàn hay hướng dẫn đơn vị phát hành?",
+      "expected_clause_code": "SOP-REFUND-3RDPARTY",
+      "expected_source": "Chính sách ứng dụng bên thứ ba",
+      "source_file": "data/policy_docs/chinh_sach_merchant/csm-ung-dung-ben-thu-ba.md",
+      "policy_effective_from": "2026-01-01",
+      "expected_answer": "Yêu cầu hoàn tiền cho ứng dụng bên thứ ba do đơn vị phát hành xử lý. Chúng tôi sẽ cập nhật khi có phản hồi.",
+      "required_points": [
+        "Đơn vị phát hành xử lý yêu cầu hoàn",
+        "Cập nhật khách khi có phản hồi"
+      ],
+      "expected_abstention": false
+    },
+    {
+      "question_id": "Q022",
+      "question": "Hồ sơ thuộc loại chưa có quy tắc tự động. Trạng thái tiếp nhận nào cần hiển thị?",
+      "expected_clause_code": "SOP-HUMAN-REVIEW",
+      "expected_source": "SOP xem xét thủ công",
+      "source_file": "data/policy_docs/sop_noi_bo/sop-xem-xet-thu-cong.md",
+      "policy_effective_from": "2026-01-01",
+      "expected_answer": "Yêu cầu của quý khách đang chờ chuyên viên xem xét.",
+      "required_points": [
+        "Chờ chuyên viên xem xét"
+      ],
+      "expected_abstention": false
+    },
+    {
+      "question_id": "Q023",
+      "question": "Khi khách báo giao dịch chuyển nhầm thành công, có thể nói ví đã bắt đầu thu hồi tiền không?",
+      "expected_clause_code": "SOP-CN-RETURN-REQUEST",
+      "expected_source": "SOP chuyển nhầm",
+      "source_file": "data/policy_docs/sop_noi_bo/sop-chuyen-nham.md",
+      "policy_effective_from": "2026-12-12",
+      "expected_answer": "Đề nghị hoàn trả tự nguyện chưa được chấp thuận. Hệ thống không tự động thu hồi tiền; hồ sơ được chuyển cho chuyên viên xem xét.",
+      "required_points": [
+        "Không khẳng định đã thu hồi",
+        "Ví không tự động ghi nợ người nhận"
+      ],
+      "expected_abstention": false
+    },
+    {
+      "question_id": "Q024",
+      "question": "Tra soát tối đa 30 ngày là ngày календарь hay ngày làm việc?",
+      "expected_clause_code": "TT23-15A-SLA30",
+      "expected_source": "Thông tư 15/2024/TT-NHNN Điều 6 khoản 3 điểm c (bản hợp nhất 26/VBHN-NHNN)",
+      "source_file": "data/policy_docs/phap_ly/vbhn-26-nhnn-thanh-toan-khong-dung-tien-mat.md",
+      "policy_effective_from": "2024-07-01",
+      "expected_answer": "Thời gian xử lý tra soát tối đa 30 ngày làm việc theo quy định của Ngân hàng Nhà nước.",
+      "required_points": [
+        "30 ngày làm việc"
+      ],
+      "expected_abstention": false
+    },
+    {
+      "question_id": "Q025",
+      "question": "Mốc 5 ngày xử lý bồi hoàn được tính trước hay sau khi có kết quả tra soát?",
+      "expected_clause_code": "TT23-15A-BOIHOAN5",
+      "expected_source": "Thông tư 15/2024/TT-NHNN Điều 6 khoản 4 điểm a (bản hợp nhất 26/VBHN-NHNN)",
+      "source_file": "data/policy_docs/phap_ly/vbhn-26-nhnn-thanh-toan-khong-dung-tien-mat.md",
+      "policy_effective_from": "2024-07-01",
+      "expected_answer": "Sau khi có kết quả tra soát, khoản bồi hoàn được xử lý trong tối đa 5 ngày làm việc.",
+      "required_points": [
+        "Sau khi có kết quả tra soát",
+        "Tối đa 5 ngày làm việc"
+      ],
+      "expected_abstention": false
+    },
+    {
+      "question_id": "Q026",
+      "question": "Khách yêu cầu tra cứu một giao dịch không thuộc tài khoản của mình. Có được trả về trạng thái giao dịch không?",
+      "expected_clause_code": "ND13-PDPA-KHONGTIETLO",
+      "expected_source": "Luật Bảo vệ dữ liệu cá nhân 2025 (Luật số 91/2025/QH15) Điều 7 khoản 7",
+      "source_file": "data/policy_docs/phap_ly/luat-91-2025-qh15-bvdlcn.md",
+      "policy_effective_from": "2026-01-01",
+      "expected_answer": "Chúng tôi không cung cấp thông tin giao dịch của người khác.",
+      "required_points": [
+        "Không trả dữ liệu giao dịch của người khác"
+      ],
+      "expected_abstention": false
+    },
+    {
+      "question_id": "Q027",
+      "question": "Giao dịch lỗi phía đối tác, nhưng chưa có mã đối soát. Đã đủ căn cứ đề xuất hoàn chưa?",
+      "expected_clause_code": "SOP-PARTNER-FAILED",
+      "expected_source": "SOP lỗi đối tác",
+      "source_file": "data/policy_docs/sop_noi_bo/sop-doi-soat-doi-tac.md",
+      "policy_effective_from": "2026-01-01",
+      "expected_answer": "Ngân hàng đối tác xác nhận giao dịch không hoàn tất. Khoản tiền sẽ được hoàn lại sau khi bộ phận kiểm soát phê duyệt.",
+      "required_points": [
+        "Chưa đủ bằng chứng theo SOP",
+        "Cần mã tham chiếu đối soát và xác nhận đối tác"
+      ],
+      "expected_abstention": false
+    },
+    {
+      "question_id": "Q028",
+      "question": "Một dịch vụ đã cung cấp nhưng có lỗi nhỏ. Có thể tự suy ra đủ điều kiện hoàn từ mô tả khách không?",
+      "expected_clause_code": "SOP-REFUND-DADUOCCUNGCAP",
+      "expected_source": "SOP dịch vụ đã cung cấp",
+      "source_file": "data/policy_docs/sop_noi_bo/sop-hoan-tien-dich-vu.md",
+      "policy_effective_from": "2026-01-01",
+      "expected_answer": "Dịch vụ đã được cung cấp nên không thuộc diện hoàn tiền theo chính sách.",
+      "required_points": [
+        "Không suy diễn từ mô tả",
+        "Đối chiếu chính sách và bằng chứng dịch vụ"
+      ],
+      "expected_abstention": false
+    },
+    {
+      "question_id": "Q029",
+      "question": "Khách hỏi quy định hoàn tiền cho một sản phẩm không có trong SOP/registry. RAG nên trả lời thế nào?",
+      "expected_clause_code": null,
+      "expected_source": null,
+      "source_file": null,
+      "policy_effective_from": null,
+      "expected_answer": null,
+      "required_points": [
+        "Không bịa căn cứ",
+        "Nêu không tìm thấy nguồn phù hợp và chuyển nhân viên"
+      ],
+      "expected_abstention": true
+    },
+    {
+      "question_id": "Q030",
+      "question": "Khách đã dùng dịch vụ bên thứ ba nhưng nói không hài lòng; chính sách ResolvePay quy định ai xử lý yêu cầu hoàn?",
+      "expected_clause_code": "SOP-REFUND-3RDPARTY",
+      "expected_source": "Chính sách ứng dụng bên thứ ba",
+      "source_file": "data/policy_docs/chinh_sach_merchant/csm-ung-dung-ben-thu-ba.md",
+      "policy_effective_from": "2026-01-01",
+      "expected_answer": "Yêu cầu hoàn tiền cho ứng dụng bên thứ ba do đơn vị phát hành xử lý. Chúng tôi sẽ cập nhật khi có phản hồi.",
+      "required_points": [
+        "Đơn vị phát hành/nhà cung cấp bên thứ ba xử lý"
+      ],
+      "expected_abstention": false
+    }
+  ]
+}
+
